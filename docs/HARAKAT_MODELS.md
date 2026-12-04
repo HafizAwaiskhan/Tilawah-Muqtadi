@@ -202,7 +202,7 @@ whole word.
 ### 5.5 uabbas79 → ONNX / INT8 [MEASURED]
 `torch.onnx.export` (opset 17, legacy exporter) works in 10 s; dynamic INT8 (MatMul) in 12 s. fp32 ONNX
 (2.4 GB external data): **21/21 transcripts identical** to torch, RTF 0.53. INT8 ONNX **876 MB**: 20/21
-identical (1 token differs in 294 s of audio), RTF **0.34** — ~28× slower than Hisnlabs (RAM of the ONNX run not measured)
+identical (1 token differs in 294 s of audio), RTF **0.34** — ~28× slower than Hisnlabs (RAM of the ONNX run not measured):
 feasible for a server or a high-end phone, not for the target device range.
 
 On a mid-range phone expect ~3–6× the x86 RTF (MODEL_EVALUATION §3.4): Hisnlabs ≈ 0.04–0.07 → a 10 s
