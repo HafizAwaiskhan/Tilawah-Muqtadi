@@ -72,9 +72,12 @@ class AbdouRecognizerTest {
 
     private val script = List(14) { listOf("ab", "cab", "a", "bca", "cc", "ba")[it % 6] }
 
+    /** Window/agreement logic alone (the tail silence would otherwise close the utterance at the pause). */
+    private val noSplit = AbdouConfig(pauseSplitMs = 0)
+
     @Test fun stableWordsOnceInOrderWithTimes() {
         val (pcm, times) = audio(script)
-        val rec = AbdouRecognizer(FakeModel(), vocab, normalizer = latin)
+        val rec = AbdouRecognizer(FakeModel(), vocab, noSplit, normalizer = latin)
         val ev = run(rec, pcm)
         val stable = ev.filter { it.second.isStable }.flatMap { it.second.tokens }
         assertEquals(script, stable.map { it.text })
@@ -94,12 +97,24 @@ class AbdouRecognizerTest {
     @Test fun unstableWindowEdgeNeverCommits() {
         val (pcm, _) = audio(script)
         // the newest 1.2 s of every window is garbage: stable output must be unaffected
-        val rec = AbdouRecognizer(FakeModel(edgeNoiseFrames = 30), vocab, normalizer = latin)
+        val rec = AbdouRecognizer(FakeModel(edgeNoiseFrames = 30), vocab, noSplit, normalizer = latin)
         val ev = run(rec, pcm)
         val stable = ev.filter { it.second.isStable }.flatMap { it.second.tokens }.map { it.text }
         assertEquals(script, stable)
         // ... while provisional tails do show the garbage
         assertTrue(ev.any { e -> !e.second.isStable && e.second.tokens.any { 'd' in it.text } })
+    }
+
+    @Test fun pauseClosesTheUtteranceAndCommitsItsLastWords() {
+        // 3 words, then 4 s of silence: the last word must not wait for window agreement.
+        val (pcm, times) = audio(script.take(3), tailBlocks = 100)
+        val rec = AbdouRecognizer(FakeModel(), vocab, normalizer = latin)
+        val ev = run(rec, pcm)
+        val stable = ev.filter { it.second.isStable }.flatMap { e -> e.second.tokens.map { e.first to it } }
+        assertEquals(script.take(3), stable.map { it.second.text })
+        val lastEnd = times.last().second
+        assertTrue("last word committed ${stable.last().first - lastEnd} ms after it ended", stable.last().first - lastEnd <= 1_400)
+        assertEquals(1, rec.stats.pauseSplits)
     }
 
     @Test fun flushCommitsTailAndClearsProvisional() {

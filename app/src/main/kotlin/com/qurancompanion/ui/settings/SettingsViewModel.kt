@@ -3,6 +3,10 @@ package com.qurancompanion.ui.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.qurancompanion.BuildConfig
+import com.qurancompanion.core.audio.DiagnosticRecordings
+import com.qurancompanion.core.audio.NoDiagnosticRecordings
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.qurancompanion.data.reference.QuranReferenceRepository
 import com.qurancompanion.data.settings.DeveloperSettings
 import com.qurancompanion.data.session.SessionRepository
@@ -23,6 +27,7 @@ class SettingsViewModel @Inject constructor(
     private val repo: SettingsRepository,
     private val sessions: SessionRepository,
     private val reference: QuranReferenceRepository,
+    private val diagnostics: DiagnosticRecordings = NoDiagnosticRecordings,
 ) : ViewModel() {
 
     /** Source attribution required by the Tanzil CC BY 3.0 licence, read from the reference DB. */
@@ -72,6 +77,18 @@ class SettingsViewModel @Inject constructor(
                 wordMs = d.wordMs.coerceIn(200, 2_000),
             )
         )
+    }
+
+    /** Debug builds: saved diagnostic WAVs (Android/data/com.qurancompanion/files/diagnostics/). */
+    val diagnosticFiles = MutableStateFlow<List<String>>(emptyList())
+    val diagnosticDirectory: String? get() = diagnostics.directory?.absolutePath
+
+    fun refreshDiagnostics() {
+        viewModelScope.launch { diagnosticFiles.value = withContext(Dispatchers.IO) { diagnostics.list().map { "${it.name} (${it.length() / 1024} KB)" } } }
+    }
+
+    fun deleteDiagnostics() {
+        viewModelScope.launch { withContext(Dispatchers.IO) { diagnostics.deleteAll() }; refreshDiagnostics() }
     }
 
     fun replayOnboarding() = update { it.copy(onboardingCompleted = false) }

@@ -140,20 +140,24 @@ class MistakeFlowManagerTest {
         settings.state.value = UserSettings(vibrateOnCue = false, softTone = true)
         val m = manager()
         m.start(); runCurrent()
+        // The state at the moment the mistake surfaces (it may surface while words are still coming).
+        var atFlag: LiveSession? = null
+        var tonesAtFlag = -1
+        backgroundScope.launch {
+            m.state.collect { if (atFlag == null && it.flagged.isNotEmpty()) { atFlag = it; tonesAtFlag = cues.tones } }
+        }
         say(m, 2, 3, 1..5)
         sayText(m, "qqqqqq")
         say(m, 2, 3, 7..12)
         say(m, 2, 4, 1..2)
-        // run in small steps until the mistake surfaces, then check the suppression window
-        var waited = 0L
-        while (m.state.value.flagged.isEmpty() && waited < 10_000) { advanceTimeBy(50); runCurrent(); waited += 50 }
+        advanceTimeBy(10_000); runCurrent()
         assertEquals(1, m.state.value.flagged.size)
         assertEquals(0, cues.vibrations)
-        assertTrue(m.state.value.recognitionSuppressed)
-        assertFalse(m.state.value.audioGateOpen)
-        advanceTimeBy(RecitationSessionManager.TONE_LEAD_MS + 1); runCurrent()
+        val s = atFlag!!
+        assertTrue("gate closed before the tone", s.recognitionSuppressed)
+        assertFalse(s.audioGateOpen)
+        assertEquals(0, tonesAtFlag)
         assertEquals(1, cues.tones)
-        advanceTimeBy(1_000); runCurrent()
         assertFalse(m.state.value.recognitionSuppressed)
     }
 

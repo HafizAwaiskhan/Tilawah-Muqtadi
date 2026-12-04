@@ -44,4 +44,11 @@ data class DeveloperSettings(
     val forgetPause: Boolean = true,
     /** Inject one self-corrected wrong word and one skipped word. */
     val injectErrors: Boolean = true,
+    /** Recitation screen panel + "QC-Debug" Logcat: recognized words, tracker confidence, last mistake candidate. */
+    val showRecognitionDetails: Boolean = false,
+    /**
+     * Opt-in: save the next session's 16 kHz microphone audio (exactly what the recognizer hears) to a
+     * WAV in the app's external files dir (diagnostics/). Turns itself off when that session ends.
+     */
+    val saveDiagnosticRecording: Boolean = false,
 )

@@ -38,6 +38,10 @@ data class ClassifierConfig(
     val missedWordFactor: Double = 0.3,
     val defaultWordDurationMs: Long = 400,
     val breathGapMs: Long = 800,
+    /** Substitution/deletion next to another error (the alignment there is unreliable): confidence × this. */
+    /** How much a low recognizer confidence of the wrong token lowers the mistake confidence (1 = proportional). */
+    val tokenConfidenceWeight: Double = com.qurancompanion.engine.session.Tuning.TOKEN_CONFIDENCE_WEIGHT,
+    val nonIsolatedFactor: Double = com.qurancompanion.engine.session.Tuning.NON_ISOLATED_FACTOR,
 )
 
 /**
@@ -70,8 +74,11 @@ class MistakeClassifier(
             if (used[i]) continue
             val op = w[i]
             if (op.type == OpType.MATCH) continue
-            val ctx = 0.6 + 0.1 * (contextBefore(w, i, contextBefore) + matchesAround(w, i + 1, i + 2))
-            val tokConf = op.tokens.map { (it.confidence ?: 1f).toDouble() }.minOrNull() ?: 1.0
+            // Neighbouring errors (merged/split words, a second slip) make the alignment unreliable.
+            val isolated = (i == 0 || w[i - 1].type == OpType.MATCH) && (i == w.lastIndex || w[i + 1].type == OpType.MATCH)
+            val ctx = (0.6 + 0.1 * (contextBefore(w, i, contextBefore) + matchesAround(w, i + 1, i + 2))) *
+                (if (isolated) 1.0 else config.nonIsolatedFactor)
+            val tokConf = op.tokens.map { 1.0 - config.tokenConfidenceWeight * (1.0 - (it.confidence ?: 1f).toDouble()) }.minOrNull() ?: 1.0
             val time = op.tokens.firstOrNull()?.startMs
             val nearPause = op.queries.firstOrNull()?.let { q ->
                 val prev = timeline.getOrNull(q + previousTokens.size - 1); val t = tokens[q]
@@ -151,14 +158,19 @@ class MistakeClassifier(
             own?.minus(1)?.takeIf { identical(word - 1, word) },
         )
         val gap = holes.mapNotNull { gapAt(it) }.maxOrNull()
-        val timing = if (gap != null && gap >= config.missedWordGapFraction * typicalDuration) config.missedWordFactor else 1.0
+        // "Word-sized hole": larger than a normal gap between two recognized words by a fraction of a
+        // word. (Real CTC token times leave ~0.1–0.4 s between consecutive words even in fluent
+        // recitation, so the hole is measured on top of the typical gap.)
+        val timing = if (gap != null && gap >= typicalGap(timeline) + config.missedWordGapFraction * typicalDuration) config.missedWordFactor else 1.0
         val nConf = listOfNotNull(timeline.getOrNull(k - 1), timeline.getOrNull(k)).map { (it.confidence ?: 1f).toDouble() }.minOrNull() ?: 1.0
-        return CandidateMistake(MistakeType.DELETION, word, null, config.deletionBase * ctx * timing * nConf, timeline.getOrNull(k)?.startMs,
+        // Same word on both sides of the gap (A x A): a repeated A plus a dropped x aligns the same way.
+        val ambiguous = if (identical(word - 1, word + 1)) config.nonIsolatedFactor else 1.0
+        return CandidateMistake(MistakeType.DELETION, word, null, config.deletionBase * ctx * timing * nConf * ambiguous, timeline.getOrNull(k)?.startMs,
             nearPause = gap != null && gap >= config.breathGapMs)
     }
 
     private fun identical(a: Int, b: Int): Boolean =
-        a in 0 until sequence.reference.wordCount && sequence.unitsOf(a) == sequence.unitsOf(b)
+        a in 0 until sequence.reference.wordCount && b in 0 until sequence.reference.wordCount && sequence.unitsOf(a) == sequence.unitsOf(b)
 
     /** Words involved when a word was deleted at one place and inserted at another. */
     private fun swapRange(w: List<WordOp>, insertion: Int, deletion: Int): Set<Int> {
@@ -189,6 +201,15 @@ class MistakeClassifier(
         return if (sequence.unit == TokenUnit.WORD) {
             tokens.size == 1 && similarity(tokens[0].text, ref[0]) >= matchThreshold
         } else Similarity.sequence(tokens.map { it.text }, ref) >= 0.75
+    }
+
+    /** Median gap between consecutive recognized tokens (breath-length gaps excluded). */
+    private fun typicalGap(timeline: List<Token>): Double {
+        val g = (1 until timeline.size).mapNotNull { i ->
+            val a = timeline[i - 1].endMs; val b = timeline[i].startMs
+            if (a != null && b != null) (b - a).coerceAtLeast(0) else null
+        }.filter { it < config.breathGapMs }.sorted()
+        return if (g.size < 2) 0.0 else g[g.size / 2].toDouble()
     }
 
     private fun typicalDuration(tokens: List<Token>): Double {

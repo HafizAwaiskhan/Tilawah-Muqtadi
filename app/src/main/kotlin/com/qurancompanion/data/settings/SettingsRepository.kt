@@ -48,6 +48,8 @@ class DataStoreSettingsRepository @Inject constructor(
         val devWordMs = intPreferencesKey("dev_sim_word_ms")
         val devForget = booleanPreferencesKey("dev_sim_forget_pause")
         val devErrors = booleanPreferencesKey("dev_sim_errors")
+        val devDetails = booleanPreferencesKey("dev_show_recognition_details")
+        val devRecord = booleanPreferencesKey("dev_save_diagnostic_recording")
     }
 
     override val settings: Flow<UserSettings> = store.data.map { it.toSettings() }
@@ -74,6 +76,8 @@ class DataStoreSettingsRepository @Inject constructor(
             prefs[Keys.devWordMs] = dev.wordMs
             prefs[Keys.devForget] = dev.forgetPause
             prefs[Keys.devErrors] = dev.injectErrors
+            prefs[Keys.devDetails] = dev.showRecognitionDetails
+            prefs[Keys.devRecord] = dev.saveDiagnosticRecording
         }
     }
 
@@ -100,6 +104,8 @@ class DataStoreSettingsRepository @Inject constructor(
                     wordMs = this[Keys.devWordMs] ?: dd.wordMs,
                     forgetPause = this[Keys.devForget] ?: dd.forgetPause,
                     injectErrors = this[Keys.devErrors] ?: dd.injectErrors,
+                    showRecognitionDetails = this[Keys.devDetails] ?: dd.showRecognitionDetails,
+                    saveDiagnosticRecording = this[Keys.devRecord] ?: dd.saveDiagnosticRecording,
                 )
             },
         )

@@ -17,6 +17,10 @@ dependencies {
 tasks.test {
     // Real-audio tests read models/ (gitignored) and data/build/quran_ref_v1.db; they skip when absent.
     systemProperty("repo.root", rootDir.absolutePath)
+    // Mistake corpus: -PcorpusFull=true adds tempo/level/noise/phone variants; -PqcWav=<file> replays a diagnostic recording.
+    systemProperty("corpus.full", providers.gradleProperty("corpusFull").getOrElse("false"))
+    systemProperty("qc.wav", providers.gradleProperty("qcWav").getOrElse(""))
+    for (k in listOf("corpus.variants", "corpus.split")) System.getProperty(k)?.let { systemProperty(k, it) }
     maxHeapSize = "2g"
     testLogging { showStandardStreams = true; events("passed", "skipped", "failed") }
 }

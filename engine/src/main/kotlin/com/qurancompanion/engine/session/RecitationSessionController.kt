@@ -103,6 +103,8 @@ data class SessionUiState(
     val repetitions: Int = 0,
     val downloadProgress: Float? = null,
     val error: String? = null,
+    /** Diagnostics for the developer panel (recent stable keys, last candidate mistake). */
+    val debug: SessionDebug = SessionDebug(),
 )
 
 data class SessionConfig(
@@ -151,6 +153,34 @@ class RecitationSessionController(
     private var repetitions = 0
     private var downloadProgress: Float? = null
     private var error: String? = null
+
+    /** Optional diagnostics listener (debug builds / harness). Called on the controller's thread. */
+    var trace: ((TraceEvent) -> Unit)? = null
+    private val recentStable = ArrayDeque<String>()
+    private var lastMistake: MistakeDebug? = null
+
+    private fun emit(e: TraceEvent) {
+        when (e) {
+            is TraceEvent.Held -> lastMistake = MistakeDebug(e.mistake, "held (self-correction window)", e.timeMs,
+                e.mistake.wordId.takeIf { it in 0 until reference.wordCount }?.let(reference::position))
+            is TraceEvent.Discarded -> if (lastMistake?.mistake == e.mistake) lastMistake = lastMistake?.copy(status = "discarded: ${e.reason}", timeMs = e.timeMs)
+            is TraceEvent.Decision -> lastMistake = MistakeDebug(e.mistake, e.suppressedBy?.let { "suppressed: $it" } ?: "surfaced", e.timeMs,
+                e.mistake.wordId.takeIf { it in 0 until reference.wordCount }?.let(reference::position))
+            is TraceEvent.MistakeOffer -> lastMistake?.takeIf { it.mistake.wordId == e.wordId }?.let {
+                lastMistake = it.copy(status = if (e.offer != null) "surfaced + offer" else "surfaced, no offer: ${e.reason}")
+            }
+            else -> {}
+        }
+        trace?.invoke(e)
+    }
+
+    private fun discarded(list: List<CandidateMistake>, now: Long, reason: String) =
+        list.forEach { emit(TraceEvent.Discarded(now, it, reason)) }
+
+    private fun withdrawOffer(now: Long, reason: String) {
+        lukma.offer?.let { emit(TraceEvent.OfferWithdrawn(now, it, reason)) }
+        lukma.withdraw(now)
+    }
 
     private val _ui = MutableStateFlow(SessionUiState())
     val uiState: StateFlow<SessionUiState> = _ui.asStateFlow()
@@ -244,6 +274,7 @@ class RecitationSessionController(
         mode = m; sessionId = id; startTimeMs = start; durationMs = duration; lastAccountMs = now
         feedback.clear(); feedbackCount = 0; restartAyahAt = null; repetitions = 0; pauseClass = PauseClass.NONE
         selfCorrection.clear(); policy.reset(); lukma.reset(); guard.reset(); pause.reset()
+        recentStable.clear(); lastMistake = null
     }
 
     private fun onRecognition(event: RecognitionEvent, now: Long) {
@@ -260,21 +291,25 @@ class RecitationSessionController(
         val before = state
         go(PROCESSING)
         val updates = tracker.onStable(ev.tokens)
+        for (t in ev.tokens) { recentStable.addLast(t.text); if (recentStable.size > DEBUG_WORDS) recentStable.removeFirst() }
+        emit(TraceEvent.Stable(now, ev.tokens, updates.map { it.kind }, tracker.lastConfirmed?.wordId, tracker.confidence,
+            updates.flatMapTo(LinkedHashSet()) { it.matchedWords }))
         var advanced = false
         for (u in updates) {
             when (u.kind) {
                 UpdateKind.ADVANCE -> {
-                    selfCorrection.onWordsMatched(u.matchedWords, now)
+                    discarded(selfCorrection.onWordsMatched(u.matchedWords, now), now, "word re-recited")
                     val mistakes = classifier.classify(u.ops, u.tokens, u.contextBefore, u.previousTokens)
                     repetitions += mistakes.count { it.type == MistakeType.REPETITION }
-                    selfCorrection.hold(mistakes, now)
+                    selfCorrection.hold(mistakes, now) { m -> u.matchedWords.count { it > m.relatedWordIds.max() } }
+                    mistakes.filter { it.isError }.forEach { emit(TraceEvent.Held(now, it)) }
                 }
                 UpdateKind.REPEAT -> {
-                    selfCorrection.onWordsMatched(u.matchedWords, now)
-                    u.matchedWords.minOrNull()?.let { selfCorrection.onRepeat(it) }
+                    discarded(selfCorrection.onWordsMatched(u.matchedWords, now), now, "word re-recited")
+                    u.matchedWords.minOrNull()?.let { discarded(selfCorrection.onRepeat(it), now, "user went back (repeat)") }
                 }
-                UpdateKind.SKIP -> selfCorrection.onWordsMatched(u.matchedWords, now)
-                UpdateKind.LOCATED, UpdateKind.JUMP, UpdateKind.LOST -> selfCorrection.clear()
+                UpdateKind.SKIP -> discarded(selfCorrection.onWordsMatched(u.matchedWords, now), now, "word re-recited")
+                UpdateKind.LOCATED, UpdateKind.JUMP, UpdateKind.LOST -> discarded(selfCorrection.clear(), now, "tracking ${u.kind}")
             }
             if (u.kind != UpdateKind.LOST) {
                 advanced = true
@@ -283,18 +318,18 @@ class RecitationSessionController(
             }
         }
         if (!tracker.isTracking) {
-            if (before == WAITING_FOR_CONFIRMATION) lukma.withdraw(now)
+            if (before == WAITING_FOR_CONFIRMATION) withdrawOffer(now, "tracking lost")
             go(LOCATING_POSITION); return
         }
         val mistakeOffer = lukma.offer?.takeIf { it.reason == OfferReason.MISTAKE }
         if (before == WAITING_FOR_CONFIRMATION && mistakeOffer != null) {
             // A mistake offer stays while the user keeps reciting nearby; it goes once they have
             // moved on (beyond the following ayah) or after the timeout (onTick).
-            if (movedOnFrom(mistakeOffer)) lukma.withdraw(now)
+            if (movedOnFrom(mistakeOffer)) withdrawOffer(now, "user moved on past the next ayah")
             else { promote(now, offer = false); go(WAITING_FOR_CONFIRMATION); return }
         }
         if (advanced) {
-            if (before == WAITING_FOR_CONFIRMATION) lukma.withdraw(now)
+            if (before == WAITING_FOR_CONFIRMATION) withdrawOffer(now, "user resumed reciting")
             if (before == WAITING_FOR_RETRY) { lukma.onResumed(); go(RESUMING) }
         } else if (before == WAITING_FOR_CONFIRMATION || before == WAITING_FOR_RETRY || before == POSSIBLE_MISTAKE) {
             go(before); return
@@ -306,7 +341,7 @@ class RecitationSessionController(
         if (state == WAITING_FOR_CONFIRMATION) {
             val o = lukma.offer
             if (o != null && o.reason == OfferReason.MISTAKE && now - o.offeredAtMs >= config.lukma.mistakeOfferTimeoutMs) {
-                lukma.withdraw(now); pause.restart(now); go(baseState())
+                withdrawOffer(now, "offer timeout"); pause.restart(now); go(baseState())
             }
             return
         }
@@ -330,7 +365,9 @@ class RecitationSessionController(
     private fun promote(now: Long, offer: Boolean = true): Boolean {
         var last: CandidateMistake? = null
         for (m in selfCorrection.promoteDue(now)) {
-            if (policy.shouldEmit(m, mode, now, tracker.confidence)) {
+            val suppressed = policy.decide(m, mode, now, tracker.confidence)
+            emit(TraceEvent.Decision(now, m, suppressed))
+            if (suppressed == null) {
                 feedback += m; feedbackCount++; last = m
                 while (feedback.size > config.maxFeedbackKept) feedback.removeAt(0)
             }
@@ -338,7 +375,10 @@ class RecitationSessionController(
         if (last == null || !offer) return last != null
         go(POSSIBLE_MISTAKE)
         val wordId = last.wordId.coerceIn(0, reference.wordCount - 1)
-        if (lukma.offerForMistake(wordId, now) != null) { go(ASSISTANCE_OFFERED); go(WAITING_FOR_CONFIRMATION) }
+        val pending = lukma.offer
+        val o = lukma.offerForMistake(wordId, now)
+        emit(TraceEvent.MistakeOffer(now, wordId, o, if (o != null) null else if (pending != null) "an offer is already pending" else "Lukma cooldown"))
+        if (o != null) { go(ASSISTANCE_OFFERED); go(WAITING_FOR_CONFIRMATION) }
         return true
     }
 
@@ -392,7 +432,7 @@ class RecitationSessionController(
         if (wordId !in 0 until reference.wordCount) return
         val listening = state in LISTENING
         if (!listening && state !in setOf(PAUSED, INTERRUPTED, RECOVERING_SESSION)) return
-        lukma.withdraw(now)
+        withdrawOffer(now, "manual position")
         lukma.onResumed()
         selfCorrection.clear()
         tracker.restore(wordId)
@@ -426,6 +466,11 @@ class RecitationSessionController(
             heldMistakes = selfCorrection.held, feedback = feedback.toList(), feedbackCount = feedbackCount,
             repetitions = repetitions,
             downloadProgress = downloadProgress, error = error,
+            debug = SessionDebug(recentStable.toList(), lastMistake),
         )
+    }
+
+    private companion object {
+        const val DEBUG_WORDS = 8
     }
 }

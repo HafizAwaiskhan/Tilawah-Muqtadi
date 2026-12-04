@@ -37,8 +37,17 @@ OfflineTranscriber(model, vocab).transcribe(pcm16)             // whole-utteranc
   start (unless that is the start of the stream/segment), and (3) the previous window (1 hop earlier)
   has the same text with start and end within ±`agreeToleranceMs`. De-duplication uses times: a word is
   new only if its midpoint lies after the end of the last committed word. If a word never agrees before
-  it leaves the reliable zone it is **dropped** (counted in `stats.droppedWords`). Later words wait for
-  it, so the order is kept.
+  it leaves the reliable zone it is **rescued**: committed with its latest decoding and confidence
+  × 0.85 (`stats.rescuedWords`; `rescueUnstable = false` restores the old drop, `stats.droppedWords`).
+  A word said differently from the Quran (a mistake) is exactly what the model decodes least
+  consistently, so dropping it hid most substitutions. Later words wait for it, so the order is kept.
+- **Pause segmentation**: an internal [EnergyVad] (min RMS `pauseVadMinRms`, hangover `pauseSplitMs`)
+  watches the audio. When speech ends for `pauseSplitMs` and the utterance is ≥ `minSegmentMs`, the
+  utterance is flushed (its last words are committed with the pause as right context) and a new
+  segment starts; nothing is decoded until the VAD hears speech again (`stats.pauseSplits`).
+  Without it, a window spanning "ayah end + pause + next ayah" made the model defer the last letters
+  of the ayah-final word to the window edge: the final word was dropped and the next ayah's first
+  words were missed (mistake corpus: tracking 85 % → 97 %).
 - **Provisional** events replace each other. They carry the current window's words after the last
   committed one and are emitted only when the text changes. An empty provisional event clears the tail
   (after `flush`).
@@ -62,6 +71,10 @@ OfflineTranscriber(model, vocab).transcribe(pcm16)             // whole-utteranc
 | `agreeToleranceMs` | 160 | start/end tolerance for two windows to agree (4 output frames) |
 | `minDecodeMs` | 1000 | no decode before this much audio |
 | `gapResetMs` | 1000 | capture-time jump treated as a discontinuity |
+| `pauseSplitMs` | 400 | quiet time that closes an utterance (0 = off) |
+| `minSegmentMs` | 800 | shortest utterance closed at a pause |
+| `rescueUnstable` | true | commit never-agreeing words (× 0.85 confidence) instead of dropping them |
+| `pauseVadMinRms` | 0.0015 | absolute speech floor of the pause VAD (≈ −56 dBFS) |
 
 ## Preprocessing / model (exact port)
 Fbank: 16 kHz, 25 ms / 10 ms, dither 0, per-frame DC removal, pre-emphasis 0.97 (`x0·0.03`), povey
@@ -137,8 +150,14 @@ would catch a regression.
   then forward its events. Call `reset()` for a new session.
 - Memory: ~100 MB after load (model + ORT arena, measured in Python); a 6 s window is far below the
   O(T²) attention peak (432 MB was measured for 56 s). Keep `windowMs` ≤ 10 s.
-- Audio: 16 kHz mono PCM16 directly from `AudioRecord`. Resample with a polyphase filter if the
-  device cannot capture at 16 kHz.
+- Audio: 16 kHz mono PCM16 directly from `AudioRecord` (VOICE_RECOGNITION). If the device will not
+  open at 16 kHz, `AudioCapture` opens 48 / 44.1 kHz and resamples with `StreamingResampler`
+  (windowed sinc, anti-aliased; `AudioIoTest`: pitch, level and length kept, 12 kHz rejected).
+- `EnergyVad` (pause detector edges, and the recognizer's pause splitter) lives in `:asr` so the JVM
+  harness runs the app's exact VAD. Noise floor = minimum frame RMS over 3 s, rising only slowly
+  while speech is on (no false speech-end in sustained or quiet speech: `AudioIoTest`, speech at
+  −20/−30/−38 dBFS).
+- `Wav` reads/writes PCM16 WAV (debug diagnostic recordings and their replay).
 - Unit: `TokenUnit.WORD`; reference `matchKey = word.norm_skeleton` (unchanged).
 
 ## Test data (`asr/tools/prepare_test_data.py`)

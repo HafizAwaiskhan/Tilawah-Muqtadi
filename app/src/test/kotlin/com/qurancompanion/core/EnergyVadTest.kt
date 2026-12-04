@@ -1,6 +1,6 @@
 package com.qurancompanion.core
 
-import com.qurancompanion.core.audio.EnergyVad
+import com.qurancompanion.asr.EnergyVad
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

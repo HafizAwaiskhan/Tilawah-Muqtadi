@@ -104,6 +104,15 @@ fun RecitationScreen(
                 Text(formatDuration(session.durationMs), style = MaterialTheme.typography.headlineSmall)
             }
 
+            session.diagnosticRecording?.let { path ->
+                Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
+                    Text("Diagnostic recording ON: this session's microphone audio is being saved on this phone ($path). " +
+                        "It is not uploaded; delete it in Settings → Developer.",
+                        style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(12.dp))
+                }
+            }
+            if (state.showRecognitionDetails) RecognitionDetails(state)
+
             // Current ayah, word by word (tap a word to correct the position)
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp)) {
@@ -277,6 +286,27 @@ private fun AssistanceCard(state: RecitationUiState, vm: RecitationViewModel) {
                     Text(feedback.text, style = MaterialTheme.typography.bodyMedium)
                 }
             }
+        }
+    }
+}
+
+/** Developer panel (debug builds): what the recognizer produced and what the engine decided. */
+@Composable
+private fun RecognitionDetails(state: RecitationUiState) {
+    val e = state.session.engine
+    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+        Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            val small = MaterialTheme.typography.labelSmall
+            // Rendered from recognizer output (match keys), never typed text.
+            Text("Heard (stable): " + e.debug.recentStable.joinToString(" ").ifEmpty { "—" }, style = QuranTextStyle.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize))
+            Text("State ${e.state} · tracking %.2f · %s".format(e.trackingConfidence,
+                e.confirmed?.let { "confirmed ${it.surah}:${it.ayah}:${it.wordIndex}" } ?: "not located") +
+                (state.session.inputLevelDb?.let { " · mic %.0f dBFS".format(it) } ?: ""), style = small)
+            val m = e.debug.lastMistake
+            Text(if (m == null) "Last mistake candidate: —" else
+                "Last mistake: ${m.mistake.type} at ${m.position?.let { "${it.surah}:${it.ayah}:${it.wordIndex}" } ?: "?"}, heard ${m.mistake.recognized ?: "—"}, " +
+                    "conf %.2f → ${m.status}".format(m.mistake.confidence), style = small)
+            if (e.heldMistakes.isNotEmpty()) Text("Held (self-correction window): ${e.heldMistakes.size}", style = small)
         }
     }
 }

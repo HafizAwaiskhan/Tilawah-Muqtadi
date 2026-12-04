@@ -21,6 +21,19 @@ data class AbdouConfig(
     val minDecodeMs: Long = 1000,
     /** A jump of more than this between the expected and the given capture time is a discontinuity. */
     val gapResetMs: Long = 1000,
+    /**
+     * Pause segmentation: after this much quiet (energy VAD) the utterance is closed like [AbdouRecognizer.flush]
+     * and a new one starts. The model was trained on single ayahs: a window that spans an ayah end, the
+     * pause and the next ayah's first words is decoded badly (the ayah-final word is dropped and the
+     * next ayah's start is missed). 0 disables.
+     */
+    val pauseSplitMs: Long = 400,
+    /** A segment must hold at least this much audio before a pause can close it. */
+    val minSegmentMs: Long = 800,
+    /** Commit (with confidence × 0.85) instead of dropping a word that never agreed between windows. */
+    val rescueUnstable: Boolean = true,
+    /** Absolute floor of the segmentation VAD threshold (full scale RMS); low, so quiet phone voices work. */
+    val pauseVadMinRms: Double = 0.0015,
 ) {
     init {
         require(hopMs in 40..windowMs && stableAgeMs + leftGuardMs + hopMs <= windowMs) { "inconsistent window params" }
@@ -37,6 +50,10 @@ data class RecognizerStats(
     var decodeNs: Long = 0,
     var stableWords: Int = 0,
     var droppedWords: Int = 0,
+    /** Utterances closed at a detected pause (AbdouConfig.pauseSplitMs). */
+    var pauseSplits: Int = 0,
+    /** Unstable words committed anyway (AbdouConfig.rescueUnstable) instead of dropped. */
+    var rescuedWords: Int = 0,
 ) {
     val computeMs: Double get() = (featureNs + modelNs + decodeNs) / 1e6
     /** CPU (calling-thread wall) ms per second of input audio. */
@@ -71,6 +88,9 @@ class AbdouRecognizer(
     private val fbank: FbankExtractor = FbankExtractor(),
 ) {
     private val decoder = CtcGreedyDecoder(vocab)
+    private val splitter: EnergyVad? = if (config.pauseSplitMs > 0) EnergyVad(minRms = config.pauseVadMinRms, hangoverMs = config.pauseSplitMs) else null
+    private var vadFrame = ShortArray(VAD_FRAME)
+    private var vadFill = 0
     private val sr = FbankExtractor.SAMPLE_RATE
     private val windowSamples = (config.windowMs * sr / 1000).toInt()
     private val hopSamples = (config.hopMs * sr / 1000).toInt()
@@ -115,10 +135,31 @@ class AbdouRecognizer(
             // feed up to the next decode boundary so windows end exactly on hop multiples
             val untilHop = (lastDecodeEnd + hopSamples - total).coerceAtLeast(1L)
             val n = minOf((length - i).toLong(), untilHop).toInt()
-            for (k in 0 until n) ring[((total + k) % ring.size).toInt()] = pcm[offset + i + k] / 32768f
+            var split = false
+            for (k in 0 until n) {
+                val v = pcm[offset + i + k]
+                ring[((total + k) % ring.size).toInt()] = v / 32768f
+                if (splitter != null) {
+                    vadFrame[vadFill++] = v
+                    if (vadFill == VAD_FRAME) {
+                        vadFill = 0
+                        when (splitter.process(vadFrame)) { false -> split = true; true -> speechInSegment = true; null -> {} }
+                    }
+                }
+            }
             total += n; i += n
             stats.audioMs = stats.audioMs + n * 1000L / sr
-            if (total - lastDecodeEnd >= hopSamples && total >= minSamples) events += decodeWindow(final = false)
+            if (split && total - segmentStart >= ms(config.minSegmentMs)) {
+                // Pause: close the utterance (commit its words with full right context), start a new one.
+                events += flush()
+                lastDecodeEnd = total; segmentStart = total; prevWindow = emptyList(); flushedAt = -1
+                speechInSegment = false
+                stats.pauseSplits++
+            } else if (total - lastDecodeEnd >= hopSamples && total >= minSamples) {
+                // After a pause, nothing is decoded until the VAD hears speech again: on silence alone
+                // the model invents short words (seen on the e2e clips' 2 s digital-silence tail).
+                if (speechInSegment) events += decodeWindow(final = false) else lastDecodeEnd = total
+            }
         }
         return events
     }
@@ -127,7 +168,7 @@ class AbdouRecognizer(
     fun flush(): List<RecognitionEvent> {
         if (flushedAt == total) return clearProvisional()
         flushedAt = total
-        if (total - segmentStart < ms(MIN_FLUSH_MS)) return clearProvisional()
+        if (total - segmentStart < ms(MIN_FLUSH_MS) || !speechInSegment) return clearProvisional()
         val ev = decodeWindow(final = true)
         prevWindow = emptyList()
         return ev
@@ -136,6 +177,7 @@ class AbdouRecognizer(
     /** Forgets all audio and state (new session). */
     fun reset() {
         total = 0; lastDecodeEnd = 0; segmentStart = 0; flushedAt = -1
+        splitter?.reset(); vadFill = 0; speechInSegment = true
         prevWindow = emptyList()
         anchorIdx.clear(); anchorMs.clear()
         frontier = Long.MIN_VALUE
@@ -152,8 +194,14 @@ class AbdouRecognizer(
     /** First sample of the current contiguous segment (stream start for the left-guard rule). */
     private var segmentStart = 0L
     private var flushedAt = -1L
+    /** False from a pause split until the splitter VAD hears speech again (always true without a splitter). */
+    private var speechInSegment = true
 
-    private companion object { const val MIN_FLUSH_MS = 300L }
+    private companion object {
+        const val MIN_FLUSH_MS = 300L
+        const val VAD_FRAME = 320
+        const val RESCUE_FACTOR = 0.85f
+    }
 
     private fun clearProvisional(): List<RecognitionEvent> {
         if (lastProvisional.isNullOrEmpty()) return emptyList()
@@ -198,7 +246,14 @@ class AbdouRecognizer(
             val agreed = prevWindow.any { p -> p.text == w.text && abs(p.start - w.start) <= tol && abs(p.end - w.end) <= tol }
             when {
                 agreed -> { committed += w; frontier = w.end }
-                w.start < nextLeftLimit && end - start >= windowSamples -> { stats.droppedWords++; frontier = w.end }
+                w.start < nextLeftLimit && end - start >= windowSamples -> {
+                    // Never agreed and about to leave the reliable zone. A word the user really said
+                    // differently (a mistake!) is exactly what the model decodes least consistently, so
+                    // dropping it hides the mistake. Commit the latest decoding with a lowered confidence.
+                    if (config.rescueUnstable) { committed += w.copy(confidence = w.confidence * RESCUE_FACTOR); stats.rescuedWords++ }
+                    else stats.droppedWords++
+                    frontier = w.end
+                }
                 else -> { blocked = true; tail += w }
             }
         }

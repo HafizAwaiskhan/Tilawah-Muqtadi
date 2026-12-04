@@ -152,18 +152,27 @@ Unit ops are grouped into word ops. Rules:
 - A substitution whose token is the previous/next reference word → treated as `DELETION`.
 - Else `SUBSTITUTION` / `DELETION` / `INSERTION`.
 
-Confidence = base × context × recognizer confidence: base SUB = 1 − 0.6·similarity, DEL 0.9,
-ORDER 0.85, INS 0.5; context = 0.6 + 0.1 × matched neighbours (2 before, 2 after). Deletions where a
-word-sized silent gap sits where the word should be (also checked on the far side of an identical
-neighbouring word) are multiplied by 0.3: the recognizer most likely dropped a word the user said.
+Confidence = base × context × token confidence × timing: base SUB = 1 − 0.6·similarity, DEL 0.9,
+ORDER 0.85, INS 0.5; context = 0.6 + 0.1 × matched neighbours (2 before, 2 after), × 0.8
+(`Tuning.NON_ISOLATED_FACTOR`) unless both immediate neighbours are clean matches; token confidence =
+min over the wrong tokens of 1 − w·(1 − c) (`Tuning.TOKEN_CONFIDENCE_WEIGHT` = 1). Timing (deletions):
+× 0.3 when the gap where the word should be is ≥ the speaker's typical inter-token gap (median of gaps
+below `breathGapMs`) + 0.6 × typical word duration — the recognizer most likely dropped a word the
+user said (also checked on the far side of an identical neighbouring word). A deletion between two
+identical words (A x A) is × 0.8: the alignment cannot tell which one was said.
 
 **Self-correction.** Error candidates are held. Discarded if any of their words is matched again by a
-later update, or a backward repeat starts within 2 words after them. Promoted after ≥ 3 s **and**
-≥ 3 further words, or after 8 s regardless. The spec pattern "says X, then restarts and recites the
+later update, or a backward repeat starts within 2 words after them. Promoted after ≥ 1.5 s **and**
+≥ 2 further words (words after the mistake in the same commit count), or after 4 s regardless
+(`Tuning.SELF_CORRECTION_*`). The window is short because a mistake is committed only 2–4 s after it
+was said (ASR stability + the tracker waiting for following words); a real correction ("X … no, Y")
+almost always reaches the tracker in the same or the next commit. The former 3 s + 3 words / 8 s
+window added 7–12 s of latency (owner report: "no vibration on the spot"). The spec pattern "says X, then restarts and recites the
 expected words" yields no feedback (scenario tests cover restart-later, immediate retry, restart-before-commit).
 
-**Feedback policy.** Per mode (`RECITATION`: threshold 0.85, SUB/DEL/ORDER, cooldown 15 s, 1 per
-ayah; `MEMORIZATION`: 0.75, + INSERTION, 6 s, 2 per ayah). Near an ayah end / waqf, or after a
+**Feedback policy.** Per mode (`RECITATION`: threshold 0.75, SUB/DEL/ORDER, cooldown 15 s, 1 per
+ayah; `MEMORIZATION`: 0.75, + INSERTION, 6 s, 2 per ayah). `FeedbackPolicy.decide` returns the
+suppression reason (or null), which is traced. Near an ayah end / waqf, or after a
 breath-length gap: deletions/insertions suppressed, threshold +0.1. No feedback while tracking
 confidence < 0.6.
 
@@ -206,12 +215,31 @@ tokens are dropped; afterwards tokens overlapping [start, end + 300 ms] or the r
 | | topCandidates / maxPostings | 16 / 2000 | same |
 | `ClassifierConfig` | deletionBase, orderBase, insertionBase, substitutionSimilarityWeight | 0.9, 0.85, 0.5, 0.6 | |
 | | missedWordGapFraction / missedWordFactor / breathGapMs | 0.6 / 0.3 / 800 | |
-| `SelfCorrectionConfig` | windowMs / windowWords / maxHoldMs / repeatMarginWords | 3000 / 3 / 8000 / 2 | |
+| | tokenConfidenceWeight / nonIsolatedFactor | 1.0 / 0.8 (`Tuning`) | |
+| `SelfCorrectionConfig` | windowMs / windowWords / maxHoldMs / repeatMarginWords | 1500 / 2 / 4000 / 2 (`Tuning`) | |
 | `PauseConfig` | listening / evaluate / long ms | 3000 / 6000 / 10000 | |
 | | pausePointMultiplier, referenceWordIntervalMs, pace clamp | 2.0, 700, [0.8, 1.6] | |
 | `FeedbackConfig` | per-mode threshold / types / cooldown / maxPerAyah; pausePointPenalty; minTrackingConfidence | see above; 0.1; 0.6 | |
 | `LukmaConfig` | phraseWords / offerCooldownMs / mistakeHintLevel / mistakeOfferTimeoutMs | 3 / 20000 / FULL_AYAH / 30000 | |
 | `SessionConfig` | playbackTailMs / offerAt | 300 / EVALUATE | |
+
+### `Tuning` — the alert constants in one place
+`engine/session/Tuning.kt` holds the defaults that decide *whether and when* a mistake is surfaced
+(feedback thresholds, pause-point penalty, self-correction window, token-confidence weight, non-isolated
+factor). They were tuned on the spliced real-audio mistake corpus (`tools/mistake_corpus`,
+`:asr MistakeCorpusTest`) under three constraints: 0 cues on correct / repeated / self-corrected
+recitations, 0 feedback on the 30-clip e2e, 0 false alerts in `FalseAlertTest`. Lowering the
+threshold further (0.70 Memorization) or the token weight (0.5) produced false alerts in
+`FalseAlertTest`. Results: docs/STATUS.md "Mistake corpus".
+
+### Trace / debug
+`RecitationSessionController.trace: ((TraceEvent) -> Unit)?` receives every decision:
+`Stable` (tokens, tracker update, confirmed word, tracking confidence, matched words), `Held`,
+`Discarded(reason)` (self-corrected), `Decision(suppressedBy)` (policy reason or null = surfaced),
+`MistakeOffer`, `OfferWithdrawn`. `TraceEvent.format(ref)` gives a one-line log; the app logs it at
+tag `QC-Debug` in debug builds and the `:asr` harness writes it per clip. `SessionUiState.debug`
+(`SessionDebug`: last 8 stable words, last candidate mistake with its status/reason) feeds the
+"Show recognition details" panel.
 
 ## Validation (synthetic)
 
@@ -241,7 +269,11 @@ makes *confident* errors. Measure it on real recordings before enabling feedback
 - Repeated passages longer than `maxQuery` tokens cannot be disambiguated until the user leaves them.
 - Insertions (extra words) are not alerted in Recitation mode and rarely in Memorization: at word
   level they look like false starts.
-- Skips inside the local window are treated as repositioning, not as "missing words".
+- Skips inside the local window are treated as repositioning, not as "missing words" (mistake
+  corpus: 0/15 skipped ayah-halves alerted; tracking follows the skip).
+- A wrong word the recognizer "corrects" to the expected word (its implicit Quran language model)
+  is invisible to the engine. On the corpus ~45 % of spliced substitutions are not alerted, mostly
+  because the wrong word is decoded garbled with low letter confidence (< 0.75 after the factors).
 - Phoneme mode reports word-level SUBSTITUTION/DELETION only; no Harakah/Tajweed classification.
 - Playback isolation without token timestamps relies on the event time; recognizers with long
   latency should supply timestamps or the app should stop feeding audio during playback.

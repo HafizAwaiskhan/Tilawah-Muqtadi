@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.room.Room
 import com.qurancompanion.core.cue.AndroidSessionCues
 import com.qurancompanion.core.cue.SessionCues
+import com.qurancompanion.core.audio.DiagnosticRecordings
+import com.qurancompanion.core.audio.ExternalDiagnosticRecordings
 import com.qurancompanion.core.net.AndroidNetworkStatus
 import com.qurancompanion.core.net.NetworkStatus
 import com.qurancompanion.core.playback.TestQariAudioResolver
@@ -119,6 +121,7 @@ abstract class AppBindsModule {
     @Binds abstract fun qariTimings(impl: AssetQariTimingSource): QariTimingSource
     @Binds abstract fun network(impl: AndroidNetworkStatus): NetworkStatus
     @Binds abstract fun cues(impl: AndroidSessionCues): SessionCues
+    @Binds abstract fun diagnosticRecordings(impl: ExternalDiagnosticRecordings): DiagnosticRecordings
 
     @Binds abstract fun engineReference(impl: CachedEngineReference): EngineReferenceSource
 

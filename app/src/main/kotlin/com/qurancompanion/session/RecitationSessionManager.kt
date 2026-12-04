@@ -1,6 +1,6 @@
 package com.qurancompanion.session
 
-import com.qurancompanion.core.audio.EnergyVad
+import com.qurancompanion.asr.EnergyVad
 import com.qurancompanion.core.cue.NoSessionCues
 import com.qurancompanion.core.cue.SessionCues
 import com.qurancompanion.core.playback.QariAudioLookup
@@ -8,6 +8,12 @@ import com.qurancompanion.data.db.FlaggedWordEntity
 import com.qurancompanion.data.settings.MistakeHint
 import com.qurancompanion.engine.session.OfferReason
 import com.qurancompanion.core.audio.InterruptionSignal
+import com.qurancompanion.BuildConfig
+import com.qurancompanion.core.audio.DiagnosticRecording
+import com.qurancompanion.core.audio.DiagnosticRecordings
+import com.qurancompanion.core.audio.NoDiagnosticRecordings
+import com.qurancompanion.engine.session.format
+import android.util.Log
 import com.qurancompanion.core.playback.AyahAudio
 import com.qurancompanion.core.playback.PlaybackEvent
 import com.qurancompanion.core.playback.QariAudioResolver
@@ -96,6 +102,7 @@ class RecitationSessionManager @Inject constructor(
     @ApplicationScope private val scope: CoroutineScope,
     @EngineDispatcher private val engineDispatcher: CoroutineDispatcher,
     private val cues: SessionCues = NoSessionCues,
+    private val diagnostics: DiagnosticRecordings = NoDiagnosticRecordings,
 ) {
     private val _state = MutableStateFlow(LiveSession())
     val state: StateFlow<LiveSession> = _state.asStateFlow()
@@ -151,6 +158,8 @@ class RecitationSessionManager @Inject constructor(
             newSessionId = { UUID.randomUUID().toString() },
         )
         controller = c
+        // Debug builds: every engine decision to Logcat (tag QC-Debug) so the owner can paste it.
+        if (BuildConfig.DEBUG) c.trace = { e -> debugLog(e.format(r)) }
         c.handle(SessionInput.Initialize)
         val loadMs = (reference.status.value as? EngineReferenceStatus.Ready)?.loadMs
         _state.update { it.copy(readiness = TrackingReadiness.READY, referenceLoadMs = loadMs, engine = c.uiState.value) }
@@ -185,6 +194,8 @@ class RecitationSessionManager @Inject constructor(
                 notice = if (a.confirmed != b.confirmed && b.confirmed != null && b.state !in EngineState.PLAYING) null else s.notice,
             )
         }
+        if (a.sessionId != b.sessionId && a.state == EngineState.STARTING_SESSION) startDiagnosticRecording()
+        if (a.state == EngineState.STOPPED && b.state != EngineState.STOPPED) stopDiagnosticRecording()
         // New session row.
         if (a.sessionId != b.sessionId && a.state == EngineState.STARTING_SESSION) {
             val requested = _state.value.requestedStart
@@ -225,7 +236,10 @@ class RecitationSessionManager @Inject constructor(
         val newOffer = a.pendingOffer != null && b.pendingOffer == null
         // Smart assistance off: never show unsolicited offers (the Lukma button still works).
         val declined = newOffer && !prefs.value.smartAssistance
-        if (newFlags > 0 || (newOffer && !declined)) cue()
+        if (newFlags > 0 || (newOffer && !declined)) {
+            debugLog("CUE flags=$newFlags offer=${a.pendingOffer?.reason} state=${a.state} vibrate=${prefs.value.vibrateOnCue} tone=${prefs.value.softTone}")
+            cue()
+        }
         if (declined) process(c, SessionInput.DeclineOffer)
     }
 
@@ -247,6 +261,44 @@ class RecitationSessionManager @Inject constructor(
                         mistakeType = f.type, flaggedAt = f.time)
                 )
             }
+        }
+    }
+
+    // ---- diagnostics (debug builds) ---------------------------------------------------------
+
+    @Volatile private var diagnosticRecording: DiagnosticRecording? = null
+    private var meterPeak = 0.0
+    private var meterFrames = 0
+
+    private fun debugLog(msg: String) { if (BuildConfig.DEBUG) runCatching { Log.d(DEBUG_TAG, msg) } }
+
+    /** Opt-in (Settings → Developer): records this session's recognizer input to a WAV. */
+    private fun startDiagnosticRecording() {
+        stopDiagnosticRecording()
+        if (!BuildConfig.DEBUG || !prefs.value.developer.saveDiagnosticRecording) return
+        val rec = diagnostics.open() ?: return
+        diagnosticRecording = rec
+        _state.update { it.copy(diagnosticRecording = rec.file.absolutePath) }
+        debugLog("diagnostic recording -> ${rec.file.absolutePath}")
+    }
+
+    /** Closes the WAV and switches the option off (one session only). */
+    private fun stopDiagnosticRecording() {
+        val rec = diagnosticRecording ?: return
+        diagnosticRecording = null
+        rec.close()
+        _state.update { it.copy(diagnosticRecording = null, savedDiagnosticRecording = rec.file.absolutePath) }
+        scope.launch { settings.update { it.copy(developer = it.developer.copy(saveDiagnosticRecording = false)) } }
+    }
+
+    /** Input level (peak RMS over ~250 ms, dBFS) for the debug panel / log; cheap, capture thread. */
+    private fun meter(f: ShortArray) {
+        if (!BuildConfig.DEBUG || !prefs.value.developer.showRecognitionDetails) return
+        meterPeak = maxOf(meterPeak, EnergyVad.rms(f))
+        if (++meterFrames >= 12) {
+            val db = if (meterPeak <= 0.0) -99.0 else 20 * kotlin.math.log10(meterPeak)
+            meterFrames = 0; meterPeak = 0.0
+            _state.update { it.copy(inputLevelDb = db) }
         }
     }
 
@@ -463,7 +515,11 @@ class RecitationSessionManager @Inject constructor(
                 if (recognizerBound) scope.launch { runCatching { engine.flush() } }
                 emptyFlow()
             } else frames()
-                .onEach { f -> vad.process(f)?.let { send(SessionInput.SpeechActivity(it)) } }
+                .onEach { f ->
+                    diagnosticRecording?.write(f)
+                    meter(f)
+                    vad.process(f)?.let { send(SessionInput.SpeechActivity(it)) }
+                }
                 .catch { e -> onCaptureError(e) }
         }
         engine.initialize()
@@ -625,6 +681,7 @@ class RecitationSessionManager @Inject constructor(
     companion object {
         const val PLAYBACK_TAIL_MS = 300L
         const val TICK_MS = 250L
+        const val DEBUG_TAG = "QC-Debug"
         /** Gate closes this long before the soft tone starts, so no tone frame reaches the recognizer. */
         const val TONE_LEAD_MS = 60L
     }

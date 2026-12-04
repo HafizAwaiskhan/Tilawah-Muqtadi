@@ -2,6 +2,8 @@ package com.qurancompanion.engine.scenario
 
 import com.qurancompanion.engine.session.PracticeMode
 import com.qurancompanion.engine.session.SessionState
+import com.qurancompanion.engine.session.TraceEvent
+import com.qurancompanion.engine.session.format
 import com.qurancompanion.engine.testutil.Driver
 import com.qurancompanion.engine.testutil.Synthetic
 import kotlin.random.Random
@@ -29,6 +31,8 @@ class FalseAlertTest {
     private fun run(mode: PracticeMode, harsh: Boolean, seed: Int): Stats {
         val r = Random(seed)
         val d = Driver(mode = mode)
+        val log = ArrayList<String>()
+        d.c.trace = { e -> log += e.format(ref); if (log.size > 40) log.removeAt(0); if (e is TraceEvent.Decision && e.suppressedBy == null) println("FALSE ALERT context:\n" + log.joinToString("\n")) }
         var words = 0
         for (a in 1..200) {
             val ayah = Synthetic.ayah(2, a)

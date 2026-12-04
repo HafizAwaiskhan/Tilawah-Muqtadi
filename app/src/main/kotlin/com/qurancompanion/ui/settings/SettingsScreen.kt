@@ -133,6 +133,19 @@ fun SettingsScreen(vm: SettingsViewModel = hiltViewModel()) {
                 d.forgetPause) { v -> vm.updateDeveloper { it.copy(forgetPause = v) } }
             SwitchRow("Inject errors", "One wrong word followed by a self-correction, and one skipped word.",
                 d.injectErrors) { v -> vm.updateDeveloper { it.copy(injectErrors = v) } }
+            SwitchRow("Show recognition details",
+                "Recitation screen: last recognized words, tracking confidence, last mistake candidate and why it was (not) shown. Also logged to Logcat, tag QC-Debug.",
+                d.showRecognitionDetails) { v -> vm.updateDeveloper { it.copy(showRecognitionDetails = v) } }
+            SwitchRow("Save a diagnostic recording",
+                "Saves the microphone audio of the NEXT session (what the recognizer hears, 16 kHz WAV) on this phone in " +
+                    "${vm.diagnosticDirectory ?: "the app's external files folder"}. Never uploaded. Turns itself off after one session.",
+                d.saveDiagnosticRecording) { v -> vm.updateDeveloper { it.copy(saveDiagnosticRecording = v) } }
+            val files by vm.diagnosticFiles.collectAsStateWithLifecycle()
+            androidx.compose.runtime.LaunchedEffect(d.saveDiagnosticRecording) { vm.refreshDiagnostics() }
+            if (files.isNotEmpty()) {
+                Text("Saved recordings: " + files.joinToString(", "), style = MaterialTheme.typography.bodySmall)
+                OutlinedButton(onClick = vm::deleteDiagnostics) { Text("Delete diagnostic recordings") }
+            }
         }
     }
 

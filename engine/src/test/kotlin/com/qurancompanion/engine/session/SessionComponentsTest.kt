@@ -35,8 +35,8 @@ class SelfCorrectionHandlerTest {
     @Test fun promotedAfterMaxHoldEvenWithoutWords() {
         val h = SelfCorrectionHandler()
         h.hold(listOf(m(10)), 0)
-        assertTrue(h.promoteDue(7999).isEmpty())
-        assertEquals(1, h.promoteDue(8000).size)
+        assertTrue(h.promoteDue(Tuning.SELF_CORRECTION_MAX_HOLD_MS - 1).isEmpty())
+        assertEquals(1, h.promoteDue(Tuning.SELF_CORRECTION_MAX_HOLD_MS).size)
     }
 
     @Test fun repetitionIsNeverHeld() {
@@ -99,7 +99,7 @@ class FeedbackPolicyTest {
 
     @Test fun thresholdsAndModes() {
         val p = FeedbackPolicy(ref)
-        assertFalse(p.shouldEmit(m(MistakeType.SUBSTITUTION, 0.8), PracticeMode.RECITATION, 0, 1.0))
+        assertFalse(p.shouldEmit(m(MistakeType.SUBSTITUTION, 0.72), PracticeMode.RECITATION, 0, 1.0))
         assertTrue(p.shouldEmit(m(MistakeType.SUBSTITUTION, 0.8), PracticeMode.MEMORIZATION, 0, 1.0))
         val q = FeedbackPolicy(ref)
         assertFalse(q.shouldEmit(m(MistakeType.INSERTION, 0.99), PracticeMode.RECITATION, 0, 1.0))
@@ -119,9 +119,11 @@ class FeedbackPolicyTest {
         val p = FeedbackPolicy(ref)
         val end = ref.ayahWords(2, 40)!!.last
         assertFalse(p.shouldEmit(m(MistakeType.DELETION, 0.99, end), PracticeMode.MEMORIZATION, 0, 1.0))
-        assertFalse(p.shouldEmit(m(MistakeType.SUBSTITUTION, 0.8, end), PracticeMode.MEMORIZATION, 0, 1.0))
+        assertFalse(p.shouldEmit(m(MistakeType.SUBSTITUTION, 0.83, end), PracticeMode.MEMORIZATION, 0, 1.0))
         assertFalse(p.shouldEmit(m(MistakeType.SUBSTITUTION, 0.99), PracticeMode.MEMORIZATION, 0, 0.3))
-        assertFalse(p.shouldEmit(m(MistakeType.SUBSTITUTION, 0.9).copy(nearPause = true), PracticeMode.RECITATION, 0, 1.0))
+        assertFalse(p.shouldEmit(m(MistakeType.SUBSTITUTION, 0.82).copy(nearPause = true), PracticeMode.RECITATION, 0, 1.0))
+        assertEquals("confidence 0.82 < 0.85 (near pause)",
+            FeedbackPolicy(ref).decide(m(MistakeType.SUBSTITUTION, 0.82).copy(nearPause = true), PracticeMode.RECITATION, 0, 1.0))
     }
 }
 

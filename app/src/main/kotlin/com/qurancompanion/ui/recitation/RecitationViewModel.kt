@@ -52,6 +52,8 @@ data class RecitationUiState(
     val mistakeHint: MistakeHint = MistakeHint.FULL_AYAH,
     val requestedStart: QuranPosition? = null,
     val feedback: FeedbackNote? = null,
+    /** Debug builds, Settings → Developer → "Show recognition details". */
+    val showRecognitionDetails: Boolean = false,
 ) {
     private val engineState: EngineState get() = session.state
 
@@ -175,6 +177,7 @@ class RecitationViewModel @Inject constructor(
             mistakeHint = prefs.mistakeHint,
             requestedStart = requestedStart,
             feedback = feedback,
+            showRecognitionDetails = com.qurancompanion.BuildConfig.DEBUG && prefs.developer.showRecognitionDetails,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), RecitationUiState(requestedStart = requestedStart))
 

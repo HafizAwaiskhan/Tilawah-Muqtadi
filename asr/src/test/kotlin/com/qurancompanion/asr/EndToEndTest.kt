@@ -77,7 +77,8 @@ class EndToEndTest {
             if (r.stable == keys) exactStable++
             val wer = RealAudioTest.align(r.stable, keys).count { (h, k) -> h == null || k == null || r.stable[h] != keys[k] }
             println("e2e ${c.id}: stable ${r.stable.size}/${keys.size} words, word errors $wer, drops ${r.stats.droppedWords}, " +
-                "confirmed ${r.surah}:${r.ayah}:${r.wordIndex}, feedback ${r.feedback}, first located at ${r.firstLocatedAudioMs} ms")
+                "confirmed ${r.surah}:${r.ayah}:${r.wordIndex}, feedback ${r.feedback}, first located at ${r.firstLocatedAudioMs} ms" +
+                if (r.stable != keys) "\n    heard: ${r.stable.joinToString(" ")}\n    ref:   ${keys.joinToString(" ")}" else "")
             assertEquals("${c.id}: no feedback on a correct recitation", 0, r.feedback)
             if (r.surah == null) {
                 // Not located: only acceptable when the recited word sequence is ambiguous in the Quran

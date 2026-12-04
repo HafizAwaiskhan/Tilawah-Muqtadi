@@ -51,6 +51,12 @@ data class LiveSession(
     val flagged: List<FlaggedWord> = emptyList(),
     /** "New session" is switching sessions: the STOPPED in between must not end the service. */
     val restarting: Boolean = false,
+    /** Debug builds: path of the diagnostic WAV being written for this session (notice shown), else null. */
+    val diagnosticRecording: String? = null,
+    /** Debug builds: the last saved diagnostic WAV. */
+    val savedDiagnosticRecording: String? = null,
+    /** Debug panel: microphone input level (dBFS, 250 ms peak RMS), only while "Show recognition details" is on. */
+    val inputLevelDb: Double? = null,
 ) {
     val state: EngineState get() = engine.state
 

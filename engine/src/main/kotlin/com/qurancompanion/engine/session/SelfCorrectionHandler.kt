@@ -4,11 +4,11 @@ import com.qurancompanion.engine.align.CandidateMistake
 
 data class SelfCorrectionConfig(
     /** A mistake is held at least this long... */
-    val windowMs: Long = 3000,
+    val windowMs: Long = Tuning.SELF_CORRECTION_WINDOW_MS,
     /** ...and until this many further words have been recited... */
-    val windowWords: Int = 3,
+    val windowWords: Int = Tuning.SELF_CORRECTION_WINDOW_WORDS,
     /** ...but is promoted after this long regardless of words. */
-    val maxHoldMs: Long = 8000,
+    val maxHoldMs: Long = Tuning.SELF_CORRECTION_MAX_HOLD_MS,
     /** A backward reposition starting within this many words after a held mistake discards it (restart or misalignment). */
     val repeatMarginWords: Int = 2,
 )
@@ -25,8 +25,12 @@ class SelfCorrectionHandler(private val config: SelfCorrectionConfig = SelfCorre
 
     val held: List<CandidateMistake> get() = items.map { it.mistake }
 
-    fun hold(mistakes: List<CandidateMistake>, nowMs: Long) {
-        mistakes.filter { it.isError }.forEach { items += Held(it, nowMs) }
+    /**
+     * [wordsAfter]: correct words already recited after the mistake in the same commit (they count
+     * towards [SelfCorrectionConfig.windowWords]: the user has gone on without correcting it).
+     */
+    fun hold(mistakes: List<CandidateMistake>, nowMs: Long, wordsAfter: (CandidateMistake) -> Int = { 0 }) {
+        mistakes.filter { it.isError }.forEach { items += Held(it, nowMs, wordsAfter(it)) }
     }
 
     /**
@@ -61,5 +65,6 @@ class SelfCorrectionHandler(private val config: SelfCorrectionConfig = SelfCorre
         return due.map { it.mistake }
     }
 
-    fun clear() = items.clear()
+    /** Drops everything (tracking lost / relocated); returns what was held. */
+    fun clear(): List<CandidateMistake> { val h = held; items.clear(); return h }
 }
