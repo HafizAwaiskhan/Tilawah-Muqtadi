@@ -1,0 +1,5011 @@
+{
+ "reciters": [
+  "Alafasy_128kbps",
+  "Husary_128kbps",
+  "Khaalid_Abdullaah_al-Qahtaanee_192kbps"
+ ],
+ "ayahs": [
+  [
+   1,
+   6
+  ],
+  [
+   1,
+   7
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   2,
+   5
+  ],
+  [
+   18,
+   10
+  ],
+  [
+   36,
+   9
+  ],
+  [
+   67,
+   2
+  ]
+ ],
+ "models": {
+  "hisnlabs": {
+   "name": "Hisnlabs/tajweed-v2 (int8)",
+   "kind": "qps",
+   "summary": {
+    "all": {
+     "PER": 0.03369175627240143,
+     "VER": 0.03225806451612903,
+     "CER": 0.03464755077658303,
+     "exact_clips": 15,
+     "clips": 21
+    },
+    "all_excl_audio_issues": {
+     "PER": 0.0069124423963133645,
+     "VER": 0.0038461538461538464,
+     "CER": 0.008951406649616368,
+     "exact_clips": 15,
+     "clips": 20
+    },
+    "Alafasy_128kbps": {
+     "PER": 0.08172043010752689,
+     "VER": 0.08602150537634409,
+     "CER": 0.07885304659498207,
+     "exact_clips": 6,
+     "clips": 7
+    },
+    "Husary_128kbps": {
+     "PER": 0.0,
+     "VER": 0.0,
+     "CER": 0.0,
+     "exact_clips": 7,
+     "clips": 7
+    },
+    "Khaalid_Abdullaah_al-Qahtaanee_192kbps": {
+     "PER": 0.01935483870967742,
+     "VER": 0.010752688172043012,
+     "CER": 0.025089605734767026,
+     "exact_clips": 2,
+     "clips": 7
+    },
+    "RTF": 0.012034664241603195
+   },
+   "clips": [
+    {
+     "n_ref": 23,
+     "n_vowel": 9,
+     "n_cons": 14,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Alafasy_128kbps",
+     "ayah": "1:6",
+     "sec": 5.544125,
+     "infer_sec": 0.07623073700005989,
+     "hyp": "ءِهدِنَصصِرَااطَلمُستَقِۦۦۦۦم"
+    },
+    {
+     "n_ref": 61,
+     "n_vowel": 24,
+     "n_cons": 37,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Alafasy_128kbps",
+     "ayah": "1:7",
+     "sec": 13.1875,
+     "infer_sec": 0.16420997199998055,
+     "hyp": "صِرَااطَللَذِۦۦنَءَنعَمتَعَلَيهِمغَيرِلمَغضُۥۥبِعَلَيهِموَلَضضَااااللِۦۦۦۦن"
+    },
+    {
+     "n_ref": 72,
+     "n_vowel": 29,
+     "n_cons": 43,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Alafasy_128kbps",
+     "ayah": "2:3",
+     "sec": 11.36825,
+     "infer_sec": 0.09796348000008948,
+     "hyp": "ءَللَذِۦۦنَيُءمِنُۥۥنَبِلغَيبِوَيُقِۦۦمُۥۥنَصصَلَااتَوَمِممممَاارَزَقڇنَااهُميُںںںفِقُۥۥۥۥن"
+    },
+    {
+     "n_ref": 53,
+     "n_vowel": 22,
+     "n_cons": 31,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 2,
+     "reciter": "Alafasy_128kbps",
+     "ayah": "2:5",
+     "sec": 11.324,
+     "infer_sec": 0.1640623550000555,
+     "hyp": "ءُلَااااءِكَعَلَااهُدَممممِررَببِهِموَءُلَااااءِكَهُمُلمُفلِحُۥۥۥۥن"
+    },
+    {
+     "n_ref": 93,
+     "n_vowel": 38,
+     "n_cons": 55,
+     "errors": 38,
+     "vowel_err": 16,
+     "cons_err": 22,
+     "wasl_only_errors": 39,
+     "reciter": "Alafasy_128kbps",
+     "ayah": "18:10",
+     "sec": 23.3260625,
+     "infer_sec": 0.30788417300004767,
+     "hyp": "ءِذءَوَلفِتيَتُءِلَلكَهفِفَقَاالُۥۥرَببَنَااااءَااتِنَاامِللَدُںںںكَرَحمَتَاافَقَاالُۥۥرَببَنَااااءَااتِنَاامِللَدُںںںكَرَحمَتَوووَهَييِءلَنَاامِنءَمرِنَاارَشَدَاا"
+    },
+    {
+     "n_ref": 83,
+     "n_vowel": 30,
+     "n_cons": 53,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 5,
+     "reciter": "Alafasy_128kbps",
+     "ayah": "36:9",
+     "sec": 15.5636875,
+     "infer_sec": 0.13473251799996433,
+     "hyp": "وَجَعَلنَاامِ۾۾۾بَينِءَيدِۦۦهِمسَددَوووَمِنخَلفِهِمسَددَںںںفَءَغشَينَااهُمفَهُملَاايُبڇصِرُۥۥۥۥن"
+    },
+    {
+     "n_ref": 80,
+     "n_vowel": 34,
+     "n_cons": 46,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 2,
+     "reciter": "Alafasy_128kbps",
+     "ayah": "67:2",
+     "sec": 13.8470625,
+     "infer_sec": 0.1542454190000626,
+     "hyp": "ءَللَذِۦۦخَلَقَلمَوتَوَلحَيَااتَلِيَبڇلُوَكُمءَييُكُمءَحسَنُعَمَلَااوَهُوَلعَزِۦۦزُلغَفُۥۥۥۥر"
+    },
+    {
+     "n_ref": 23,
+     "n_vowel": 9,
+     "n_cons": 14,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Husary_128kbps",
+     "ayah": "1:6",
+     "sec": 5.355125,
+     "infer_sec": 0.09157925800002431,
+     "hyp": "ءِهدِنَصصِرَااطَلمُستَقِۦۦۦۦم"
+    },
+    {
+     "n_ref": 61,
+     "n_vowel": 24,
+     "n_cons": 37,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Husary_128kbps",
+     "ayah": "1:7",
+     "sec": 14.9420625,
+     "infer_sec": 0.18876747100000557,
+     "hyp": "صِرَااطَللَذِۦۦنَءَنعَمتَعَلَيهِمغَيرِلمَغضُۥۥبِعَلَيهِموَلَضضَااااللِۦۦۦۦن"
+    },
+    {
+     "n_ref": 72,
+     "n_vowel": 29,
+     "n_cons": 43,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Husary_128kbps",
+     "ayah": "2:3",
+     "sec": 16.0653125,
+     "infer_sec": 0.1850779760000023,
+     "hyp": "ءَللَذِۦۦنَيُءمِنُۥۥنَبِلغَيبِوَيُقِۦۦمُۥۥنَصصَلَااتَوَمِممممَاارَزَقڇنَااهُميُںںںفِقُۥۥۥۥن"
+    },
+    {
+     "n_ref": 53,
+     "n_vowel": 22,
+     "n_cons": 31,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 2,
+     "reciter": "Husary_128kbps",
+     "ayah": "2:5",
+     "sec": 19.2,
+     "infer_sec": 0.21932217999994919,
+     "hyp": "ءُلَااااءِكَعَلَااهُدَممممِررَببِهِموَءُلَااااءِكَهُمُلمُفلِحُۥۥۥۥن"
+    },
+    {
+     "n_ref": 93,
+     "n_vowel": 38,
+     "n_cons": 55,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 2,
+     "reciter": "Husary_128kbps",
+     "ayah": "18:10",
+     "sec": 25.1820625,
+     "infer_sec": 0.2542659740000772,
+     "hyp": "ءِذءَوَلفِتيَتُءِلَلكَهفِفَقَاالُۥۥرَببَنَااااءَااتِنَاامِللَدُںںںكَرَحمَتَوووَهَييِءلَنَاامِنءَمرِنَاارَشَدَاا"
+    },
+    {
+     "n_ref": 83,
+     "n_vowel": 30,
+     "n_cons": 53,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 5,
+     "reciter": "Husary_128kbps",
+     "ayah": "36:9",
+     "sec": 19.6440625,
+     "infer_sec": 0.2289048410000305,
+     "hyp": "وَجَعَلنَاامِ۾۾۾بَينِءَيدِۦۦهِمسَددَوووَمِنخَلفِهِمسَددَںںںفَءَغشَينَااهُمفَهُملَاايُبڇصِرُۥۥۥۥن"
+    },
+    {
+     "n_ref": 80,
+     "n_vowel": 34,
+     "n_cons": 46,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 2,
+     "reciter": "Husary_128kbps",
+     "ayah": "67:2",
+     "sec": 22.2563125,
+     "infer_sec": 0.25287120399991636,
+     "hyp": "ءَللَذِۦۦخَلَقَلمَوتَوَلحَيَااتَلِيَبڇلُوَكُمءَييُكُمءَحسَنُعَمَلَااوَهُوَلعَزِۦۦزُلغَفُۥۥۥۥر"
+    },
+    {
+     "n_ref": 23,
+     "n_vowel": 9,
+     "n_cons": 14,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "1:6",
+     "sec": 4.231875,
+     "infer_sec": 0.06360097999993286,
+     "hyp": "ءِهدِنَصصِرَااطَلمُستَقِۦۦۦۦم"
+    },
+    {
+     "n_ref": 61,
+     "n_vowel": 24,
+     "n_cons": 37,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "1:7",
+     "sec": 13.009,
+     "infer_sec": 0.16593473800003267,
+     "hyp": "صِرَااطَللَذِۦۦنَءَنعَمتَعَلَيهِمغَيرِلمَغضُۥۥبِعَلَيهِموَلَضضَااااللِۦۦۦۦن"
+    },
+    {
+     "n_ref": 72,
+     "n_vowel": 29,
+     "n_cons": 43,
+     "errors": 1,
+     "vowel_err": 0,
+     "cons_err": 1,
+     "wasl_only_errors": 1,
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "2:3",
+     "sec": 10.24,
+     "infer_sec": 0.1643056789999946,
+     "hyp": "ءَللَذِۦۦنَيُءمِنُۥۥنَبِلغَيبِوَيُقِۦۦمُۥۥنَصصَلَااتَوَمِممممَاارَزَقڇنَااهُميُںںفِقُۥۥۥۥن"
+    },
+    {
+     "n_ref": 53,
+     "n_vowel": 22,
+     "n_cons": 31,
+     "errors": 1,
+     "vowel_err": 0,
+     "cons_err": 1,
+     "wasl_only_errors": 3,
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "2:5",
+     "sec": 9.9526875,
+     "infer_sec": 0.1427055050000945,
+     "hyp": "ءُلَااااءِكَعَلَااهُدَمممِررَببِهِموَءُلَااااءِكَهُمُلمُفلِحُۥۥۥۥن"
+    },
+    {
+     "n_ref": 93,
+     "n_vowel": 38,
+     "n_cons": 55,
+     "errors": 1,
+     "vowel_err": 0,
+     "cons_err": 1,
+     "wasl_only_errors": 3,
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "18:10",
+     "sec": 13.1135,
+     "infer_sec": 0.15883175299995855,
+     "hyp": "ءِذءَوَلفِتيَتُءِلَلكَهفِفَقَاالُۥۥرَببَلَااااءَااتِنَاامِللَدُںںںكَرَحمَتَوووَهَييِءلَنَاامِنءَمرِنَاارَشَدَاا"
+    },
+    {
+     "n_ref": 83,
+     "n_vowel": 30,
+     "n_cons": 53,
+     "errors": 5,
+     "vowel_err": 2,
+     "cons_err": 3,
+     "wasl_only_errors": 5,
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "36:9",
+     "sec": 14.210625,
+     "infer_sec": 0.16567233299997497,
+     "hyp": "وَجَعَلنَاامِ۾۾۾بَينِءَيدِۦۦهِمسَددَوووَمِنخَلفِهِمسَددَاافَءَوشَينَااهُمفَهُملَاايُبڇصِرُۥۥۥۥن"
+    },
+    {
+     "n_ref": 80,
+     "n_vowel": 34,
+     "n_cons": 46,
+     "errors": 1,
+     "vowel_err": 0,
+     "cons_err": 1,
+     "wasl_only_errors": 3,
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "67:2",
+     "sec": 12.930625,
+     "infer_sec": 0.1629671129999224,
+     "hyp": "ءَللَذِۦۦخَلَقَلمَوتَوَلحَيَااتَلِيَبڇلُوَكُمءَييُكُمءَحسَنُعَمَلَااوَهُوَلعَزِۦۦزُلغَفُۥۥۥۥرء"
+    }
+   ]
+  },
+  "hisnlabs_fp32": {
+   "name": "Hisnlabs/tajweed-v2 (fp32)",
+   "kind": "qps",
+   "summary": {
+    "all": {
+     "PER": 0.034408602150537634,
+     "VER": 0.03225806451612903,
+     "CER": 0.035842293906810034,
+     "exact_clips": 15,
+     "clips": 21
+    },
+    "all_excl_audio_issues": {
+     "PER": 0.007680491551459293,
+     "VER": 0.0038461538461538464,
+     "CER": 0.010230179028132993,
+     "exact_clips": 15,
+     "clips": 20
+    },
+    "Alafasy_128kbps": {
+     "PER": 0.08172043010752689,
+     "VER": 0.08602150537634409,
+     "CER": 0.07885304659498207,
+     "exact_clips": 6,
+     "clips": 7
+    },
+    "Husary_128kbps": {
+     "PER": 0.0,
+     "VER": 0.0,
+     "CER": 0.0,
+     "exact_clips": 7,
+     "clips": 7
+    },
+    "Khaalid_Abdullaah_al-Qahtaanee_192kbps": {
+     "PER": 0.021505376344086023,
+     "VER": 0.010752688172043012,
+     "CER": 0.02867383512544803,
+     "exact_clips": 2,
+     "clips": 7
+    },
+    "RTF": 0.017447600017232057
+   },
+   "clips": [
+    {
+     "n_ref": 23,
+     "n_vowel": 9,
+     "n_cons": 14,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Alafasy_128kbps",
+     "ayah": "1:6",
+     "sec": 5.544125,
+     "infer_sec": 0.13231354399999873,
+     "hyp": "ءِهدِنَصصِرَااطَلمُستَقِۦۦۦۦم"
+    },
+    {
+     "n_ref": 61,
+     "n_vowel": 24,
+     "n_cons": 37,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Alafasy_128kbps",
+     "ayah": "1:7",
+     "sec": 13.1875,
+     "infer_sec": 0.2342934990000458,
+     "hyp": "صِرَااطَللَذِۦۦنَءَنعَمتَعَلَيهِمغَيرِلمَغضُۥۥبِعَلَيهِموَلَضضَاااااللِۦۦۦۦن"
+    },
+    {
+     "n_ref": 72,
+     "n_vowel": 29,
+     "n_cons": 43,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Alafasy_128kbps",
+     "ayah": "2:3",
+     "sec": 11.36825,
+     "infer_sec": 0.1924660159999121,
+     "hyp": "ءَللَذِۦۦنَيُءمِنُۥۥنَبِلغَيبِوَيُقِۦۦمُۥۥنَصصَلَااتَوَمِممممَاارَزَقڇنَااهُميُںںںفِقُۥۥۥۥن"
+    },
+    {
+     "n_ref": 53,
+     "n_vowel": 22,
+     "n_cons": 31,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 2,
+     "reciter": "Alafasy_128kbps",
+     "ayah": "2:5",
+     "sec": 11.324,
+     "infer_sec": 0.2078771430000188,
+     "hyp": "ءُلَااااءِكَعَلَااهُدَممممِررَببِهِموَءُلَااااءِكَهُمُلمُفلِحُۥۥۥۥن"
+    },
+    {
+     "n_ref": 93,
+     "n_vowel": 38,
+     "n_cons": 55,
+     "errors": 38,
+     "vowel_err": 16,
+     "cons_err": 22,
+     "wasl_only_errors": 39,
+     "reciter": "Alafasy_128kbps",
+     "ayah": "18:10",
+     "sec": 23.3260625,
+     "infer_sec": 0.46221977300001527,
+     "hyp": "ءِذءَوَلفِتيَتُءِلَلكَهفِفَقَاالُۥۥرَببَنَااااءَااتِنَاامِللَدُںںںكَرَحمَتَاافَقَاالُۥۥرَببَنَااااءَااتِنَاامِللَدُںںںكَرَحمَتَوووَهَييِءلَنَاامِنءَمرِنَاارَشَدَاا"
+    },
+    {
+     "n_ref": 83,
+     "n_vowel": 30,
+     "n_cons": 53,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 5,
+     "reciter": "Alafasy_128kbps",
+     "ayah": "36:9",
+     "sec": 15.5636875,
+     "infer_sec": 0.2811392410000053,
+     "hyp": "وَجَعَلنَاامِ۾۾۾بَينِءَيدِۦۦهِمسَددَوووَمِنخَلفِهِمسَددَںںںفَءَغشَينَااهُمفَهُملَاايُبڇصِرُۥۥۥۥن"
+    },
+    {
+     "n_ref": 80,
+     "n_vowel": 34,
+     "n_cons": 46,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 2,
+     "reciter": "Alafasy_128kbps",
+     "ayah": "67:2",
+     "sec": 13.8470625,
+     "infer_sec": 0.21044492599992282,
+     "hyp": "ءَللَذِۦۦخَلَقَلمَوتَوَلحَيَااتَلِيَبڇلُوَكُمءَييُكُمءَحسَنُعَمَلَااوَهُوَلعَزِۦۦزُلغَفُۥۥۥۥر"
+    },
+    {
+     "n_ref": 23,
+     "n_vowel": 9,
+     "n_cons": 14,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Husary_128kbps",
+     "ayah": "1:6",
+     "sec": 5.355125,
+     "infer_sec": 0.09050194399992506,
+     "hyp": "ءِهدِنَصصِرَااطَلمُستَقِۦۦۦۦم"
+    },
+    {
+     "n_ref": 61,
+     "n_vowel": 24,
+     "n_cons": 37,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Husary_128kbps",
+     "ayah": "1:7",
+     "sec": 14.9420625,
+     "infer_sec": 0.22438988099997914,
+     "hyp": "صِرَااطَللَذِۦۦنَءَنعَمتَعَلَيهِمغَيرِلمَغضُۥۥبِعَلَيهِموَلَضضَااااللِۦۦۦۦن"
+    },
+    {
+     "n_ref": 72,
+     "n_vowel": 29,
+     "n_cons": 43,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Husary_128kbps",
+     "ayah": "2:3",
+     "sec": 16.0653125,
+     "infer_sec": 0.24426723999999922,
+     "hyp": "ءَللَذِۦۦنَيُءمِنُۥۥنَبِلغَيبِوَيُقِۦۦمُۥۥنَصصَلَااتَوَمِممممَاارَزَقڇنَااهُميُںںںفِقُۥۥۥۥن"
+    },
+    {
+     "n_ref": 53,
+     "n_vowel": 22,
+     "n_cons": 31,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 2,
+     "reciter": "Husary_128kbps",
+     "ayah": "2:5",
+     "sec": 19.2,
+     "infer_sec": 0.28395941899998434,
+     "hyp": "ءُلَااااءِكَعَلَااهُدَممممِررَببِهِموَءُلَااااءِكَهُمُلمُفلِحُۥۥۥۥن"
+    },
+    {
+     "n_ref": 93,
+     "n_vowel": 38,
+     "n_cons": 55,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 2,
+     "reciter": "Husary_128kbps",
+     "ayah": "18:10",
+     "sec": 25.1820625,
+     "infer_sec": 0.45130539599995245,
+     "hyp": "ءِذءَوَلفِتيَتُءِلَلكَهفِفَقَاالُۥۥرَببَنَااااءَااتِنَاامِللَدُںںںكَرَحمَتَوووَهَييِءلَنَاامِنءَمرِنَاارَشَدَاا"
+    },
+    {
+     "n_ref": 83,
+     "n_vowel": 30,
+     "n_cons": 53,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 5,
+     "reciter": "Husary_128kbps",
+     "ayah": "36:9",
+     "sec": 19.6440625,
+     "infer_sec": 0.35087834299997667,
+     "hyp": "وَجَعَلنَاامِ۾۾۾بَينِءَيدِۦۦهِمسَددَوووَمِنخَلفِهِمسَددَںںںفَءَغشَينَااهُمفَهُملَاايُبڇصِرُۥۥۥۥن"
+    },
+    {
+     "n_ref": 80,
+     "n_vowel": 34,
+     "n_cons": 46,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 2,
+     "reciter": "Husary_128kbps",
+     "ayah": "67:2",
+     "sec": 22.2563125,
+     "infer_sec": 0.40288757700000133,
+     "hyp": "ءَللَذِۦۦخَلَقَلمَوتَوَلحَيَااتَلِيَبڇلُوَكُمءَييُكُمءَحسَنُعَمَلَااوَهُوَلعَزِۦۦزُلغَفُۥۥۥۥر"
+    },
+    {
+     "n_ref": 23,
+     "n_vowel": 9,
+     "n_cons": 14,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "1:6",
+     "sec": 4.231875,
+     "infer_sec": 0.11455979999993815,
+     "hyp": "ءِهدِنَصصِرَااطَلمُستَقِۦۦۦۦم"
+    },
+    {
+     "n_ref": 61,
+     "n_vowel": 24,
+     "n_cons": 37,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "1:7",
+     "sec": 13.009,
+     "infer_sec": 0.22699307499999577,
+     "hyp": "صِرَااطَللَذِۦۦنَءَنعَمتَعَلَيهِمغَيرِلمَغضُۥۥبِعَلَيهِموَلَضضَااااللِۦۦۦۦن"
+    },
+    {
+     "n_ref": 72,
+     "n_vowel": 29,
+     "n_cons": 43,
+     "errors": 2,
+     "vowel_err": 0,
+     "cons_err": 2,
+     "wasl_only_errors": 2,
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "2:3",
+     "sec": 10.24,
+     "infer_sec": 0.1388442859999941,
+     "hyp": "ءَللَذِۦۦنَيُءمِنُۥۥنَبِلغَيبِوَيُقِۦۦمُۥۥنَصصَلَااتَوَمِممممَاارَزَقڇنَااهُممُںںفِقُۥۥۥۥن"
+    },
+    {
+     "n_ref": 53,
+     "n_vowel": 22,
+     "n_cons": 31,
+     "errors": 1,
+     "vowel_err": 0,
+     "cons_err": 1,
+     "wasl_only_errors": 3,
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "2:5",
+     "sec": 9.9526875,
+     "infer_sec": 0.17518946400002733,
+     "hyp": "ءُلَااااءِكَعَلَااهُدَمممِررَببِهِموَءُلَااااءِكَهُمُلمُفلِحُۥۥۥۥن"
+    },
+    {
+     "n_ref": 93,
+     "n_vowel": 38,
+     "n_cons": 55,
+     "errors": 1,
+     "vowel_err": 0,
+     "cons_err": 1,
+     "wasl_only_errors": 3,
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "18:10",
+     "sec": 13.1135,
+     "infer_sec": 0.24089968500004488,
+     "hyp": "ءِذءَوَلفِتيَتُءِلَلكَهفِفَقَاالُۥۥرَببَلَااااءَااتِنَاامِللَدُںںںكَرَحمَتَوووَهَييِءلَنَاامِنءَمرِنَاارَشَدَاا"
+    },
+    {
+     "n_ref": 83,
+     "n_vowel": 30,
+     "n_cons": 53,
+     "errors": 5,
+     "vowel_err": 2,
+     "cons_err": 3,
+     "wasl_only_errors": 5,
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "36:9",
+     "sec": 14.210625,
+     "infer_sec": 0.2437988489999725,
+     "hyp": "وَجَعَلنَاامِ۾۾۾بَينِءَيدِۦۦهِمسَددَوووَمِنخَلفِهِمسَددَاافَءَوشَينَااهُمفَهُملَاايُبڇصِرُۥۥۥۥن"
+    },
+    {
+     "n_ref": 80,
+     "n_vowel": 34,
+     "n_cons": 46,
+     "errors": 1,
+     "vowel_err": 0,
+     "cons_err": 1,
+     "wasl_only_errors": 3,
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "67:2",
+     "sec": 12.930625,
+     "infer_sec": 0.22898332800002663,
+     "hyp": "ءَللَذِۦۦخَلَقَلمَوتَوَلحَيَااتَلِيَبڇلُوَكُمءَييُكُمءَحسَنُعَمَلَااوَهُوَلعَزِۦۦزُلغَفُۥۥۥۥرء"
+    }
+   ]
+  },
+  "muminov": {
+   "name": "mrmuminov/quran-fastconformer-ctc-ar (int8)",
+   "kind": "diac",
+   "summary": {
+    "all": {
+     "LER": 0.002185792349726776,
+     "HER": 0.001095290251916758,
+     "HER_all": 0.002789400278940028,
+     "HER_vs_tanzil": 0.001095290251916758,
+     "exact_clips": 19,
+     "clips": 21
+    },
+    "all_excl_audio_issues": {
+     "LER": 0.0023446658851113715,
+     "HER": 0.0011750881316098707,
+     "HER_all": 0.0029850746268656717,
+     "HER_vs_tanzil": 0.0011750881316098707,
+     "exact_clips": 18,
+     "clips": 20
+    },
+    "Alafasy_128kbps": {
+     "LER": 0.003278688524590164,
+     "HER": 0.003289473684210526,
+     "HER_all": 0.008368200836820083,
+     "HER_vs_tanzil": 0.003289473684210526,
+     "exact_clips": 6,
+     "clips": 7
+    },
+    "Husary_128kbps": {
+     "LER": 0.0,
+     "HER": 0.0,
+     "HER_all": 0.0,
+     "HER_vs_tanzil": 0.0,
+     "exact_clips": 7,
+     "clips": 7
+    },
+    "Khaalid_Abdullaah_al-Qahtaanee_192kbps": {
+     "LER": 0.003278688524590164,
+     "HER": 0.0,
+     "HER_all": 0.0,
+     "HER_vs_tanzil": 0.0,
+     "exact_clips": 6,
+     "clips": 7
+    },
+    "RTF": 0.014626940376320214
+   },
+   "clips": [
+    {
+     "n_ref": 18,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 18,
+     "h_mismatch": 0,
+     "carry": 12,
+     "lost_carry": 0,
+     "confusions": [],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 18,
+      "h_mismatch": 0
+     },
+     "reciter": "Alafasy_128kbps",
+     "ayah": "1:6",
+     "sec": 5.544125,
+     "infer_sec": 0.1192392220000329,
+     "hyp": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ"
+    },
+    {
+     "n_ref": 43,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 43,
+     "h_mismatch": 0,
+     "carry": 34,
+     "lost_carry": 0,
+     "confusions": [],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 43,
+      "h_mismatch": 0
+     },
+     "reciter": "Alafasy_128kbps",
+     "ayah": "1:7",
+     "sec": 13.1875,
+     "infer_sec": 0.20312536999995245,
+     "hyp": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ"
+    },
+    {
+     "n_ref": 46,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 46,
+     "h_mismatch": 0,
+     "carry": 34,
+     "lost_carry": 0,
+     "confusions": [],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 46,
+      "h_mismatch": 0
+     },
+     "reciter": "Alafasy_128kbps",
+     "ayah": "2:3",
+     "sec": 11.36825,
+     "infer_sec": 0.1492249420000462,
+     "hyp": "ٱلَّذِينَ يُؤْمِنُونَ بِٱلْغَيْبِ وَيُقِيمُونَ ٱلصَّلَوٰةَ وَمِمَّا رَزَقْنَـٰهُمْ يُنفِقُونَ"
+    },
+    {
+     "n_ref": 33,
+     "S": 0,
+     "D": 1,
+     "I": 0,
+     "matched": 32,
+     "h_mismatch": 1,
+     "carry": 26,
+     "lost_carry": 1,
+     "confusions": [
+      [
+       "",
+       "a~"
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 1,
+      "I": 0,
+      "matched": 32,
+      "h_mismatch": 1
+     },
+     "reciter": "Alafasy_128kbps",
+     "ayah": "2:5",
+     "sec": 11.324,
+     "infer_sec": 0.15945428200006972,
+     "hyp": "أُو۟لَـٰٓئِكَ عَلَىٰ هُدًى مِّن َّبِّهِمْ وَأُو۟لَـٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ"
+    },
+    {
+     "n_ref": 62,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 62,
+     "h_mismatch": 0,
+     "carry": 47,
+     "lost_carry": 0,
+     "confusions": [],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 62,
+      "h_mismatch": 0
+     },
+     "reciter": "Alafasy_128kbps",
+     "ayah": "18:10",
+     "sec": 23.3260625,
+     "infer_sec": 0.37132931700000427,
+     "hyp": "إِذْ أَوَى ٱلْفِتْيَةُ إِلَى ٱلْكَهْفِ فَقَالُوا۟ رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا"
+    },
+    {
+     "n_ref": 50,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 50,
+     "h_mismatch": 0,
+     "carry": 43,
+     "lost_carry": 0,
+     "confusions": [],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 50,
+      "h_mismatch": 0
+     },
+     "reciter": "Alafasy_128kbps",
+     "ayah": "36:9",
+     "sec": 15.5636875,
+     "infer_sec": 0.22149276300001475,
+     "hyp": "وَجَعَلْنَا مِنۢ بَيْنِ أَيْدِيهِمْ سَدًّا وَمِنْ خَلْفِهِمْ سَدًّا فَأَغْشَيْنَـٰهُمْ فَهُمْ لَا يُبْصِرُونَ"
+    },
+    {
+     "n_ref": 53,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 53,
+     "h_mismatch": 0,
+     "carry": 43,
+     "lost_carry": 0,
+     "confusions": [],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 53,
+      "h_mismatch": 0
+     },
+     "reciter": "Alafasy_128kbps",
+     "ayah": "67:2",
+     "sec": 13.8470625,
+     "infer_sec": 0.1821941529999549,
+     "hyp": "ٱلَّذِى خَلَقَ ٱلْمَوْتَ وَٱلْحَيَوٰةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا وَهُوَ ٱلْعَزِيزُ ٱلْغَفُورُ"
+    },
+    {
+     "n_ref": 18,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 18,
+     "h_mismatch": 0,
+     "carry": 12,
+     "lost_carry": 0,
+     "confusions": [],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 18,
+      "h_mismatch": 0
+     },
+     "reciter": "Husary_128kbps",
+     "ayah": "1:6",
+     "sec": 5.355125,
+     "infer_sec": 0.07548420399996303,
+     "hyp": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ"
+    },
+    {
+     "n_ref": 43,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 43,
+     "h_mismatch": 0,
+     "carry": 34,
+     "lost_carry": 0,
+     "confusions": [],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 43,
+      "h_mismatch": 0
+     },
+     "reciter": "Husary_128kbps",
+     "ayah": "1:7",
+     "sec": 14.9420625,
+     "infer_sec": 0.19753341700004512,
+     "hyp": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ"
+    },
+    {
+     "n_ref": 46,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 46,
+     "h_mismatch": 0,
+     "carry": 34,
+     "lost_carry": 0,
+     "confusions": [],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 46,
+      "h_mismatch": 0
+     },
+     "reciter": "Husary_128kbps",
+     "ayah": "2:3",
+     "sec": 16.0653125,
+     "infer_sec": 0.21505034799997702,
+     "hyp": "ٱلَّذِينَ يُؤْمِنُونَ بِٱلْغَيْبِ وَيُقِيمُونَ ٱلصَّلَوٰةَ وَمِمَّا رَزَقْنَـٰهُمْ يُنفِقُونَ"
+    },
+    {
+     "n_ref": 33,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 33,
+     "h_mismatch": 0,
+     "carry": 26,
+     "lost_carry": 0,
+     "confusions": [],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 33,
+      "h_mismatch": 0
+     },
+     "reciter": "Husary_128kbps",
+     "ayah": "2:5",
+     "sec": 19.2,
+     "infer_sec": 0.26499964499998896,
+     "hyp": "أُو۟لَـٰٓئِكَ عَلَىٰ هُدًى مِّن رَّبِّهِمْ وَأُو۟لَـٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ"
+    },
+    {
+     "n_ref": 62,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 62,
+     "h_mismatch": 0,
+     "carry": 47,
+     "lost_carry": 0,
+     "confusions": [],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 62,
+      "h_mismatch": 0
+     },
+     "reciter": "Husary_128kbps",
+     "ayah": "18:10",
+     "sec": 25.1820625,
+     "infer_sec": 0.42813262800007124,
+     "hyp": "إِذْ أَوَى ٱلْفِتْيَةُ إِلَى ٱلْكَهْفِ فَقَالُوا۟ رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا"
+    },
+    {
+     "n_ref": 50,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 50,
+     "h_mismatch": 0,
+     "carry": 43,
+     "lost_carry": 0,
+     "confusions": [],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 50,
+      "h_mismatch": 0
+     },
+     "reciter": "Husary_128kbps",
+     "ayah": "36:9",
+     "sec": 19.6440625,
+     "infer_sec": 0.29059453100001065,
+     "hyp": "وَجَعَلْنَا مِنۢ بَيْنِ أَيْدِيهِمْ سَدًّا وَمِنْ خَلْفِهِمْ سَدًّا فَأَغْشَيْنَـٰهُمْ فَهُمْ لَا يُبْصِرُونَ"
+    },
+    {
+     "n_ref": 53,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 53,
+     "h_mismatch": 0,
+     "carry": 43,
+     "lost_carry": 0,
+     "confusions": [],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 53,
+      "h_mismatch": 0
+     },
+     "reciter": "Husary_128kbps",
+     "ayah": "67:2",
+     "sec": 22.2563125,
+     "infer_sec": 0.32127602900004604,
+     "hyp": "ٱلَّذِى خَلَقَ ٱلْمَوْتَ وَٱلْحَيَوٰةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا وَهُوَ ٱلْعَزِيزُ ٱلْغَفُورُ"
+    },
+    {
+     "n_ref": 18,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 18,
+     "h_mismatch": 0,
+     "carry": 12,
+     "lost_carry": 0,
+     "confusions": [],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 18,
+      "h_mismatch": 0
+     },
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "1:6",
+     "sec": 4.231875,
+     "infer_sec": 0.06369983399997636,
+     "hyp": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ"
+    },
+    {
+     "n_ref": 43,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 43,
+     "h_mismatch": 0,
+     "carry": 34,
+     "lost_carry": 0,
+     "confusions": [],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 43,
+      "h_mismatch": 0
+     },
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "1:7",
+     "sec": 13.009,
+     "infer_sec": 0.18336715400005232,
+     "hyp": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ"
+    },
+    {
+     "n_ref": 46,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 46,
+     "h_mismatch": 0,
+     "carry": 34,
+     "lost_carry": 0,
+     "confusions": [],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 46,
+      "h_mismatch": 0
+     },
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "2:3",
+     "sec": 10.24,
+     "infer_sec": 0.21816765200003374,
+     "hyp": "ٱلَّذِينَ يُؤْمِنُونَ بِٱلْغَيْبِ وَيُقِيمُونَ ٱلصَّلَوٰةَ وَمِمَّا رَزَقْنَـٰهُمْ يُنفِقُونَ"
+    },
+    {
+     "n_ref": 33,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 33,
+     "h_mismatch": 0,
+     "carry": 26,
+     "lost_carry": 0,
+     "confusions": [],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 33,
+      "h_mismatch": 0
+     },
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "2:5",
+     "sec": 9.9526875,
+     "infer_sec": 0.12285773000007794,
+     "hyp": "أُو۟لَـٰٓئِكَ عَلَىٰ هُدًى مِّن رَّبِّهِمْ وَأُو۟لَـٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ"
+    },
+    {
+     "n_ref": 62,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 62,
+     "h_mismatch": 0,
+     "carry": 47,
+     "lost_carry": 0,
+     "confusions": [],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 62,
+      "h_mismatch": 0
+     },
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "18:10",
+     "sec": 13.1135,
+     "infer_sec": 0.16888280699993174,
+     "hyp": "إِذْ أَوَى ٱلْفِتْيَةُ إِلَى ٱلْكَهْفِ فَقَالُوا۟ رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا"
+    },
+    {
+     "n_ref": 50,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 50,
+     "h_mismatch": 0,
+     "carry": 43,
+     "lost_carry": 0,
+     "confusions": [],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 50,
+      "h_mismatch": 0
+     },
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "36:9",
+     "sec": 14.210625,
+     "infer_sec": 0.18408785799999805,
+     "hyp": "وَجَعَلْنَا مِنۢ بَيْنِ أَيْدِيهِمْ سَدًّا وَمِنْ خَلْفِهِمْ سَدًّا فَأَغْشَيْنَـٰهُمْ فَهُمْ لَا يُبْصِرُونَ"
+    },
+    {
+     "n_ref": 53,
+     "S": 0,
+     "D": 1,
+     "I": 0,
+     "matched": 52,
+     "h_mismatch": 0,
+     "carry": 43,
+     "lost_carry": 0,
+     "confusions": [],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 1,
+      "I": 0,
+      "matched": 52,
+      "h_mismatch": 0
+     },
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "67:2",
+     "sec": 12.930625,
+     "infer_sec": 0.16735137900002428,
+     "hyp": "ٱلَّذِى خَلَقَ ٱلْمَوْتَ وَٱلْحَيَٰةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا وَهُوَ ٱلْعَزِيزُ ٱلْغَفُورُ"
+    }
+   ]
+  },
+  "uabbas": {
+   "name": "uabbas79/quran-phoneme-w2v-bert (fp32, torch)",
+   "kind": "qps",
+   "summary": {
+    "all": {
+     "PER": 0.030107526881720432,
+     "VER": 0.03225806451612903,
+     "CER": 0.02867383512544803,
+     "exact_clips": 19,
+     "clips": 21
+    },
+    "all_excl_audio_issues": {
+     "PER": 0.0030721966205837174,
+     "VER": 0.0038461538461538464,
+     "CER": 0.0025575447570332483,
+     "exact_clips": 19,
+     "clips": 20
+    },
+    "Alafasy_128kbps": {
+     "PER": 0.08172043010752689,
+     "VER": 0.08602150537634409,
+     "CER": 0.07885304659498207,
+     "exact_clips": 6,
+     "clips": 7
+    },
+    "Husary_128kbps": {
+     "PER": 0.0,
+     "VER": 0.0,
+     "CER": 0.0,
+     "exact_clips": 7,
+     "clips": 7
+    },
+    "Khaalid_Abdullaah_al-Qahtaanee_192kbps": {
+     "PER": 0.008602150537634409,
+     "VER": 0.010752688172043012,
+     "CER": 0.007168458781362007,
+     "exact_clips": 6,
+     "clips": 7
+    },
+    "RTF": 0.46403874487229396
+   },
+   "clips": [
+    {
+     "n_ref": 23,
+     "n_vowel": 9,
+     "n_cons": 14,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Alafasy_128kbps",
+     "ayah": "1:6",
+     "sec": 5.544125,
+     "infer_sec": 1.7897446650000575,
+     "hyp": "ءِهدِنَصصِرَااطَلمُستَقِۦۦۦۦم"
+    },
+    {
+     "n_ref": 61,
+     "n_vowel": 24,
+     "n_cons": 37,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Alafasy_128kbps",
+     "ayah": "1:7",
+     "sec": 13.1875,
+     "infer_sec": 6.060647739999922,
+     "hyp": "صِرَااطَللَذِۦۦنَءَنعَمتَعَلَيهِمغَيرِلمَغضُۥۥبِعَلَيهِموَلَضضَااااااللِۦۦۦۦن"
+    },
+    {
+     "n_ref": 72,
+     "n_vowel": 29,
+     "n_cons": 43,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Alafasy_128kbps",
+     "ayah": "2:3",
+     "sec": 11.36825,
+     "infer_sec": 4.728977145000044,
+     "hyp": "ءَللَذِۦۦنَيُءمِنُۥۥنَبِلغَيبِوَيُقِۦۦمُۥۥنَصصَلَااتَوَمِممممَاارَزَقڇنَااهُميُںںںفِقُۥۥۥۥن"
+    },
+    {
+     "n_ref": 53,
+     "n_vowel": 22,
+     "n_cons": 31,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 2,
+     "reciter": "Alafasy_128kbps",
+     "ayah": "2:5",
+     "sec": 11.324,
+     "infer_sec": 4.384454925,
+     "hyp": "ءُلَااااءِكَعَلَااهُدَممممِررَببِهِموَءُلَااااءِكَهُمُلمُفلِحُۥۥۥۥن"
+    },
+    {
+     "n_ref": 93,
+     "n_vowel": 38,
+     "n_cons": 55,
+     "errors": 38,
+     "vowel_err": 16,
+     "cons_err": 22,
+     "wasl_only_errors": 39,
+     "reciter": "Alafasy_128kbps",
+     "ayah": "18:10",
+     "sec": 23.3260625,
+     "infer_sec": 13.182488196000008,
+     "hyp": "ءِذءَوَلفِتيَتُءِلَلكَهفِفَقَاالُۥۥرَببَنَااااءَااتِنَاامِللَدُںںںكَرَحمَتَاافَقَاالُۥۥرَببَنَااااءَااتِنَاامِللَدُںںںكَرَحمَتَوووَهَييِءلَنَاامِنءَمرِنَاارَشَدَاا"
+    },
+    {
+     "n_ref": 83,
+     "n_vowel": 30,
+     "n_cons": 53,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 5,
+     "reciter": "Alafasy_128kbps",
+     "ayah": "36:9",
+     "sec": 15.5636875,
+     "infer_sec": 7.080057342000032,
+     "hyp": "وَجَعَلنَاامِ۾۾۾بَينِءَيدِۦۦهِمسَددَوووَمِنخَلفِهِمسَددَںںںفَءَغشَينَااهُمفَهُملَاايُبڇصِرُۥۥۥۥن"
+    },
+    {
+     "n_ref": 80,
+     "n_vowel": 34,
+     "n_cons": 46,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 2,
+     "reciter": "Alafasy_128kbps",
+     "ayah": "67:2",
+     "sec": 13.8470625,
+     "infer_sec": 6.29555298899993,
+     "hyp": "ءَللَذِۦۦخَلَقَلمَوتَوَلحَيَااتَلِيَبڇلُوَكُمءَييُكُمءَحسَنُعَمَلَااوَهُوَلعَزِۦۦزُلغَفُۥۥۥۥر"
+    },
+    {
+     "n_ref": 23,
+     "n_vowel": 9,
+     "n_cons": 14,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Husary_128kbps",
+     "ayah": "1:6",
+     "sec": 5.355125,
+     "infer_sec": 1.8142005619999964,
+     "hyp": "ءِهدِنَصصِرَااطَلمُستَقِۦۦۦۦم"
+    },
+    {
+     "n_ref": 61,
+     "n_vowel": 24,
+     "n_cons": 37,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Husary_128kbps",
+     "ayah": "1:7",
+     "sec": 14.9420625,
+     "infer_sec": 6.478263064999965,
+     "hyp": "صِرَااطَللَذِۦۦنَءَنعَمتَعَلَيهِمغَيرِلمَغضُۥۥبِعَلَيهِموَلَضضَااااااللِۦۦۦۦن"
+    },
+    {
+     "n_ref": 72,
+     "n_vowel": 29,
+     "n_cons": 43,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Husary_128kbps",
+     "ayah": "2:3",
+     "sec": 16.0653125,
+     "infer_sec": 7.85121884299997,
+     "hyp": "ءَللَذِۦۦنَيُءمِنُۥۥنَبِلغَيبِوَيُقِۦۦمُۥۥنَصصَلَااتَوَمِممممَاارَزَقڇنَااهُميُںںںفِقُۥۥۥۥن"
+    },
+    {
+     "n_ref": 53,
+     "n_vowel": 22,
+     "n_cons": 31,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 2,
+     "reciter": "Husary_128kbps",
+     "ayah": "2:5",
+     "sec": 19.2,
+     "infer_sec": 9.259309943000062,
+     "hyp": "ءُلَااااءِكَعَلَااهُدَممممِررَببِهِموَءُلَااااءِكَهُمُلمُفلِحُۥۥۥۥن"
+    },
+    {
+     "n_ref": 93,
+     "n_vowel": 38,
+     "n_cons": 55,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 2,
+     "reciter": "Husary_128kbps",
+     "ayah": "18:10",
+     "sec": 25.1820625,
+     "infer_sec": 13.94166718200006,
+     "hyp": "ءِذءَوَلفِتيَتُءِلَلكَهفِفَقَاالُۥۥرَببَنَااااءَااتِنَاامِللَدُںںںكَرَحمَتَوووَهَييِءلَنَاامِنءَمرِنَاارَشَدَاا"
+    },
+    {
+     "n_ref": 83,
+     "n_vowel": 30,
+     "n_cons": 53,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 5,
+     "reciter": "Husary_128kbps",
+     "ayah": "36:9",
+     "sec": 19.6440625,
+     "infer_sec": 9.911559355000009,
+     "hyp": "وَجَعَلنَاامِ۾۾۾بَينِءَيدِۦۦهِمسَددَوووَمِنخَلفِهِمسَددَںںںفَءَغشَينَااهُمفَهُملَاايُبڇصِرُۥۥۥۥن"
+    },
+    {
+     "n_ref": 80,
+     "n_vowel": 34,
+     "n_cons": 46,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 2,
+     "reciter": "Husary_128kbps",
+     "ayah": "67:2",
+     "sec": 22.2563125,
+     "infer_sec": 11.850028985000108,
+     "hyp": "ءَللَذِۦۦخَلَقَلمَوتَوَلحَيَااتَلِيَبڇلُوَكُمءَييُكُمءَحسَنُعَمَلَااوَهُوَلعَزِۦۦزُلغَفُۥۥۥۥر"
+    },
+    {
+     "n_ref": 23,
+     "n_vowel": 9,
+     "n_cons": 14,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "1:6",
+     "sec": 4.231875,
+     "infer_sec": 1.4919809079999595,
+     "hyp": "ءِهدِنَصصِرَااطَلمُستَقِۦۦۦۦم"
+    },
+    {
+     "n_ref": 61,
+     "n_vowel": 24,
+     "n_cons": 37,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "1:7",
+     "sec": 13.009,
+     "infer_sec": 5.610688138999876,
+     "hyp": "صِرَااطَللَذِۦۦنَءَنعَمتَعَلَيهِمغَيرِلمَغضُۥۥبِعَلَيهِموَلَضضَااااااللِۦۦۦۦن"
+    },
+    {
+     "n_ref": 72,
+     "n_vowel": 29,
+     "n_cons": 43,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 0,
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "2:3",
+     "sec": 10.24,
+     "infer_sec": 3.9105584550000003,
+     "hyp": "ءَللَذِۦۦنَيُءمِنُۥۥنَبِلغَيبِوَيُقِۦۦمُۥۥنَصصَلَااتَوَمِممممَاارَزَقڇنَااهُميُںںںفِقُۥۥۥۥن"
+    },
+    {
+     "n_ref": 53,
+     "n_vowel": 22,
+     "n_cons": 31,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 2,
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "2:5",
+     "sec": 9.9526875,
+     "infer_sec": 3.82823399699987,
+     "hyp": "ءُلَااااءِكَعَلَااهُدَممممِررَببِهِموَءُلَااااءِكَهُمُلمُفلِحُۥۥۥۥن"
+    },
+    {
+     "n_ref": 93,
+     "n_vowel": 38,
+     "n_cons": 55,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 2,
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "18:10",
+     "sec": 13.1135,
+     "infer_sec": 5.46339143199998,
+     "hyp": "ءِذءَوَلفِتيَتُءِلَلكَهفِفَقَاالُۥۥرَببَنَااااءَااتِنَاامِللَدُںںںكَرَحمَتَوووَهَييِءلَنَاامِنءَمرِنَاارَشَدَاا"
+    },
+    {
+     "n_ref": 83,
+     "n_vowel": 30,
+     "n_cons": 53,
+     "errors": 4,
+     "vowel_err": 2,
+     "cons_err": 2,
+     "wasl_only_errors": 4,
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "36:9",
+     "sec": 14.210625,
+     "infer_sec": 6.422396952999861,
+     "hyp": "وَجَعَلنَاامِ۾۾۾بَينِءَيدِۦۦهِمسَددَوووَمِنخَلفِهِمسَددَاافَءَغشَينَااهُمفَهُملَاايُبڇصِرُۥۥۥۥن"
+    },
+    {
+     "n_ref": 80,
+     "n_vowel": 34,
+     "n_cons": 46,
+     "errors": 0,
+     "vowel_err": 0,
+     "cons_err": 0,
+     "wasl_only_errors": 2,
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "67:2",
+     "sec": 12.930625,
+     "infer_sec": 5.301176309000084,
+     "hyp": "ءَللَذِۦۦخَلَقَلمَوتَوَلحَيَااتَلِيَبڇلُوَكُمءَييُكُمءَحسَنُعَمَلَااوَهُوَلعَزِۦۦزُلغَفُۥۥۥۥر"
+    }
+   ]
+  },
+  "abdou": {
+   "name": "Abdou/quran-asr-small (int8, current app model)",
+   "kind": "skel",
+   "summary": {
+    "all": {
+     "LER": 0.0,
+     "HER": 0.7836065573770492,
+     "HER_all": 1.0,
+     "HER_vs_tanzil": 0.7836065573770492,
+     "exact_clips": 0,
+     "clips": 21
+    },
+    "all_excl_audio_issues": {
+     "LER": 0.0,
+     "HER": 0.7854630715123095,
+     "HER_all": 1.0,
+     "HER_vs_tanzil": 0.7854630715123095,
+     "exact_clips": 0,
+     "clips": 20
+    },
+    "Alafasy_128kbps": {
+     "LER": 0.0,
+     "HER": 0.7836065573770492,
+     "HER_all": 1.0,
+     "HER_vs_tanzil": 0.7836065573770492,
+     "exact_clips": 0,
+     "clips": 7
+    },
+    "Husary_128kbps": {
+     "LER": 0.0,
+     "HER": 0.7836065573770492,
+     "HER_all": 1.0,
+     "HER_vs_tanzil": 0.7836065573770492,
+     "exact_clips": 0,
+     "clips": 7
+    },
+    "Khaalid_Abdullaah_al-Qahtaanee_192kbps": {
+     "LER": 0.0,
+     "HER": 0.7836065573770492,
+     "HER_all": 1.0,
+     "HER_vs_tanzil": 0.7836065573770492,
+     "exact_clips": 0,
+     "clips": 7
+    },
+    "RTF": 0.011325942972936858
+   },
+   "clips": [
+    {
+     "n_ref": 18,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 18,
+     "h_mismatch": 12,
+     "carry": 12,
+     "lost_carry": 0,
+     "confusions": [
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i~",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 18,
+      "h_mismatch": 12
+     },
+     "reciter": "Alafasy_128kbps",
+     "ayah": "1:6",
+     "sec": 5.544125,
+     "infer_sec": 0.09384117200011133,
+     "hyp": "اهدنا الصرط المستقيم"
+    },
+    {
+     "n_ref": 43,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 43,
+     "h_mismatch": 34,
+     "carry": 34,
+     "lost_carry": 0,
+     "confusions": [
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a~",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a~",
+       ""
+      ],
+      [
+       "i~",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 43,
+      "h_mismatch": 34
+     },
+     "reciter": "Alafasy_128kbps",
+     "ayah": "1:7",
+     "sec": 13.1875,
+     "infer_sec": 0.17857140600017374,
+     "hyp": "صرط الذين انعمت عليهم غير المغضوب عليهم ولا الضالين"
+    },
+    {
+     "n_ref": 46,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 46,
+     "h_mismatch": 34,
+     "carry": 34,
+     "lost_carry": 0,
+     "confusions": [
+      [
+       "a~",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a~",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a~",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 46,
+      "h_mismatch": 34
+     },
+     "reciter": "Alafasy_128kbps",
+     "ayah": "2:3",
+     "sec": 11.36825,
+     "infer_sec": 0.14253803299993706,
+     "hyp": "الذين يومنون بالغيب ويقيمون الصلوه ومما رزقنهم ينفقون"
+    },
+    {
+     "n_ref": 33,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 33,
+     "h_mismatch": 26,
+     "carry": 26,
+     "lost_carry": 0,
+     "confusions": [
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "an",
+       ""
+      ],
+      [
+       "i~",
+       ""
+      ],
+      [
+       "a~",
+       ""
+      ],
+      [
+       "i~",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 33,
+      "h_mismatch": 26
+     },
+     "reciter": "Alafasy_128kbps",
+     "ayah": "2:5",
+     "sec": 11.324,
+     "infer_sec": 0.15236801400010336,
+     "hyp": "اوليك علي هدي من ربهم واوليك هم المفلحون"
+    },
+    {
+     "n_ref": 62,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 62,
+     "h_mismatch": 47,
+     "carry": 47,
+     "lost_carry": 0,
+     "confusions": [
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a~",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a~",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "an",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i~",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "an",
+       ""
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 62,
+      "h_mismatch": 47
+     },
+     "reciter": "Alafasy_128kbps",
+     "ayah": "18:10",
+     "sec": 23.3260625,
+     "infer_sec": 0.2974207950001073,
+     "hyp": "اذ اوي الفتيه الي الكهف فقالوا ربنا ءاتنا من لدنك رحمه وهيي لنا من امرنا رشدا"
+    },
+    {
+     "n_ref": 50,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 50,
+     "h_mismatch": 43,
+     "carry": 43,
+     "lost_carry": 0,
+     "confusions": [
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "an~",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "an~",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 50,
+      "h_mismatch": 43
+     },
+     "reciter": "Alafasy_128kbps",
+     "ayah": "36:9",
+     "sec": 15.5636875,
+     "infer_sec": 0.1972563420001734,
+     "hyp": "وجعلنا من بين ايديهم سدا ومن خلفهم سدا فاغشينهم فهم لا يبصرون"
+    },
+    {
+     "n_ref": 53,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 53,
+     "h_mismatch": 43,
+     "carry": 43,
+     "lost_carry": 0,
+     "confusions": [
+      [
+       "a~",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u~",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "an",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 53,
+      "h_mismatch": 43
+     },
+     "reciter": "Alafasy_128kbps",
+     "ayah": "67:2",
+     "sec": 13.8470625,
+     "infer_sec": 0.1872326840000369,
+     "hyp": "الذي خلق الموت والحيوه ليبلوكم ايكم احسن عملا وهو العزيز الغفور"
+    },
+    {
+     "n_ref": 18,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 18,
+     "h_mismatch": 12,
+     "carry": 12,
+     "lost_carry": 0,
+     "confusions": [
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i~",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 18,
+      "h_mismatch": 12
+     },
+     "reciter": "Husary_128kbps",
+     "ayah": "1:6",
+     "sec": 5.355125,
+     "infer_sec": 0.07420153599991863,
+     "hyp": "اهدنا الصرط المستقيم"
+    },
+    {
+     "n_ref": 43,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 43,
+     "h_mismatch": 34,
+     "carry": 34,
+     "lost_carry": 0,
+     "confusions": [
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a~",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a~",
+       ""
+      ],
+      [
+       "i~",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 43,
+      "h_mismatch": 34
+     },
+     "reciter": "Husary_128kbps",
+     "ayah": "1:7",
+     "sec": 14.9420625,
+     "infer_sec": 0.1941513090000626,
+     "hyp": "صرط الذين انعمت عليهم غير المغضوب عليهم ولا الضالين"
+    },
+    {
+     "n_ref": 46,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 46,
+     "h_mismatch": 34,
+     "carry": 34,
+     "lost_carry": 0,
+     "confusions": [
+      [
+       "a~",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a~",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a~",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 46,
+      "h_mismatch": 34
+     },
+     "reciter": "Husary_128kbps",
+     "ayah": "2:3",
+     "sec": 16.0653125,
+     "infer_sec": 0.13427415199998904,
+     "hyp": "الذين يومنون بالغيب ويقيمون الصلوه ومما رزقنهم ينفقون"
+    },
+    {
+     "n_ref": 33,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 33,
+     "h_mismatch": 26,
+     "carry": 26,
+     "lost_carry": 0,
+     "confusions": [
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "an",
+       ""
+      ],
+      [
+       "i~",
+       ""
+      ],
+      [
+       "a~",
+       ""
+      ],
+      [
+       "i~",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 33,
+      "h_mismatch": 26
+     },
+     "reciter": "Husary_128kbps",
+     "ayah": "2:5",
+     "sec": 19.2,
+     "infer_sec": 0.18196063499999582,
+     "hyp": "اوليك علي هدي من ربهم واوليك هم المفلحون"
+    },
+    {
+     "n_ref": 62,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 62,
+     "h_mismatch": 47,
+     "carry": 47,
+     "lost_carry": 0,
+     "confusions": [
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a~",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a~",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "an",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i~",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "an",
+       ""
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 62,
+      "h_mismatch": 47
+     },
+     "reciter": "Husary_128kbps",
+     "ayah": "18:10",
+     "sec": 25.1820625,
+     "infer_sec": 0.22567196700015302,
+     "hyp": "اذ اوي الفتيه الي الكهف فقالوا ربنا ءاتنا من لدنك رحمه وهيي لنا من امرنا رشدا"
+    },
+    {
+     "n_ref": 50,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 50,
+     "h_mismatch": 43,
+     "carry": 43,
+     "lost_carry": 0,
+     "confusions": [
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "an~",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "an~",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 50,
+      "h_mismatch": 43
+     },
+     "reciter": "Husary_128kbps",
+     "ayah": "36:9",
+     "sec": 19.6440625,
+     "infer_sec": 0.16923613099993418,
+     "hyp": "وجعلنا من بين ايديهم سدا ومن خلفهم سدا فاغشينهم فهم لا يبصرون"
+    },
+    {
+     "n_ref": 53,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 53,
+     "h_mismatch": 43,
+     "carry": 43,
+     "lost_carry": 0,
+     "confusions": [
+      [
+       "a~",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u~",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "an",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 53,
+      "h_mismatch": 43
+     },
+     "reciter": "Husary_128kbps",
+     "ayah": "67:2",
+     "sec": 22.2563125,
+     "infer_sec": 0.21779827099999238,
+     "hyp": "الذي خلق الموت والحيوه ليبلوكم ايكم احسن عملا وهو العزيز الغفور"
+    },
+    {
+     "n_ref": 18,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 18,
+     "h_mismatch": 12,
+     "carry": 12,
+     "lost_carry": 0,
+     "confusions": [
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i~",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 18,
+      "h_mismatch": 12
+     },
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "1:6",
+     "sec": 4.231875,
+     "infer_sec": 0.04554042599988861,
+     "hyp": "اهدنا الصرط المستقيم"
+    },
+    {
+     "n_ref": 43,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 43,
+     "h_mismatch": 34,
+     "carry": 34,
+     "lost_carry": 0,
+     "confusions": [
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a~",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a~",
+       ""
+      ],
+      [
+       "i~",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 43,
+      "h_mismatch": 34
+     },
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "1:7",
+     "sec": 13.009,
+     "infer_sec": 0.11140081200005625,
+     "hyp": "صرط الذين انعمت عليهم غير المغضوب عليهم ولا الضالين"
+    },
+    {
+     "n_ref": 46,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 46,
+     "h_mismatch": 34,
+     "carry": 34,
+     "lost_carry": 0,
+     "confusions": [
+      [
+       "a~",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a~",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a~",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 46,
+      "h_mismatch": 34
+     },
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "2:3",
+     "sec": 10.24,
+     "infer_sec": 0.11652126700005283,
+     "hyp": "الذين يومنون بالغيب ويقيمون الصلوه ومما رزقنهم ينفقون"
+    },
+    {
+     "n_ref": 33,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 33,
+     "h_mismatch": 26,
+     "carry": 26,
+     "lost_carry": 0,
+     "confusions": [
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "an",
+       ""
+      ],
+      [
+       "i~",
+       ""
+      ],
+      [
+       "a~",
+       ""
+      ],
+      [
+       "i~",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 33,
+      "h_mismatch": 26
+     },
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "2:5",
+     "sec": 9.9526875,
+     "infer_sec": 0.14423587900000712,
+     "hyp": "اوليك علي هدي من ربهم واوليك هم المفلحون"
+    },
+    {
+     "n_ref": 62,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 62,
+     "h_mismatch": 47,
+     "carry": 47,
+     "lost_carry": 0,
+     "confusions": [
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a~",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a~",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "an",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i~",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "an",
+       ""
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 62,
+      "h_mismatch": 47
+     },
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "18:10",
+     "sec": 13.1135,
+     "infer_sec": 0.18207862700000987,
+     "hyp": "اذ اوي الفتيه الي الكهف فقالوا ربنا ءاتنا من لدنك رحمه وهيي لنا من امرنا رشدا"
+    },
+    {
+     "n_ref": 50,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 50,
+     "h_mismatch": 43,
+     "carry": 43,
+     "lost_carry": 0,
+     "confusions": [
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "an~",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "an~",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 50,
+      "h_mismatch": 43
+     },
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "36:9",
+     "sec": 14.210625,
+     "infer_sec": 0.17751653799996348,
+     "hyp": "وجعلنا من بين ايديهم سدا ومن خلفهم سدا فاغشينهم فهم لا يبصرون"
+    },
+    {
+     "n_ref": 53,
+     "S": 0,
+     "D": 0,
+     "I": 0,
+     "matched": 53,
+     "h_mismatch": 43,
+     "carry": 43,
+     "lost_carry": 0,
+     "confusions": [
+      [
+       "a~",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u~",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "an",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "i",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "0",
+       ""
+      ],
+      [
+       "a",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ],
+      [
+       "u",
+       ""
+      ]
+     ],
+     "vs_tanzil": {
+      "S": 0,
+      "D": 0,
+      "I": 0,
+      "matched": 53,
+      "h_mismatch": 43
+     },
+     "reciter": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+     "ayah": "67:2",
+     "sec": 12.930625,
+     "infer_sec": 0.1116055459999643,
+     "hyp": "الذي خلق الموت والحيوه ليبلوكم ايكم احسن عملا وهو العزيز الغفور"
+    }
+   ]
+  }
+ }
+}

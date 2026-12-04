@@ -1,0 +1,59 @@
+{
+ "hisnlabs@2t": {
+  "model": "Hisnlabs/tajweed-v2 (int8)",
+  "threads": 2,
+  "load_sec": 0.1424626329999228,
+  "rss_before_mb": 38.83984375,
+  "rss_after_load_mb": 110.0234375,
+  "peak_rss_mb": 374.72265625,
+  "audio_sec": 294.4939375,
+  "RTF": 0.011844936094820738,
+  "longest_clip_sec": 25.1820625,
+  "files": {
+   "models/harakat_eval/hisnlabs_tajweed_v2/onnx/model-int8.onnx": 23173931
+  }
+ },
+ "muminov@2t": {
+  "model": "mrmuminov/quran-fastconformer-ctc-ar (int8)",
+  "threads": 2,
+  "load_sec": 0.6417817479998575,
+  "rss_before_mb": 38.92578125,
+  "rss_after_load_mb": 339.046875,
+  "peak_rss_mb": 648.35546875,
+  "audio_sec": 294.4939375,
+  "RTF": 0.014822970530589124,
+  "longest_clip_sec": 25.1820625,
+  "files": {
+   "models/harakat_eval/mrmuminov_fastconformer/onnx/model_int8.onnx": 173847393,
+   "models/harakat_eval/mrmuminov_fastconformer/onnx/fb.bin": 82240
+  }
+ },
+ "abdou@2t": {
+  "model": "Abdou/quran-asr-small (int8, current app model)",
+  "threads": 2,
+  "load_sec": 0.25218538299986903,
+  "rss_before_mb": 38.9453125,
+  "rss_after_load_mb": 141.17578125,
+  "peak_rss_mb": 363.1171875,
+  "audio_sec": 294.4939375,
+  "RTF": 0.012146681101032985,
+  "longest_clip_sec": 25.1820625,
+  "files": {
+   "models/abdou-quran-asr-small/model.int8.onnx": 36081762
+  }
+ },
+ "uabbas@2t": {
+  "model": "uabbas79/quran-phoneme-w2v-bert (fp32, torch)",
+  "threads": 2,
+  "load_sec": 3.7633538959998987,
+  "rss_before_mb": 38.8359375,
+  "rss_after_load_mb": 1024.8984375,
+  "peak_rss_mb": 4084.2734375,
+  "audio_sec": 294.4939375,
+  "RTF": 0.457450670953116,
+  "longest_clip_sec": 25.1820625,
+  "files": {
+   "models/harakat_eval/uabbas79_w2vbert/model.safetensors": 2422995060
+  }
+ }
+}

@@ -1,0 +1,13 @@
+# tools/harakat_eval: python3 -m venv tools/harakat_eval/.venv && tools/harakat_eval/.venv/bin/pip install -r tools/harakat_eval/requirements.txt
+numpy==2.5.5
+onnxruntime==1.32.0
+onnx==1.23.2
+soundfile==0.14.0
+librosa==1.0.1            # Slaney mel filterbank for the Whisper log-mel (Hisnlabs)
+quran-transcript==0.7.1   # MIT phonetizer (Quran phonetic script) used for phoneme references
+Levenshtein==0.27.6
+# only for uabbas79 (torch model + ONNX export); PyPI wheels (download.pytorch.org is not reachable here)
+torch==2.15.0
+torchaudio==2.11.1
+transformers==5.26.0
+safetensors==0.8.0
